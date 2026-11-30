@@ -6,14 +6,11 @@ Yuhe Zhong (University of Cambridge) and Leyan Zhu (MTLab, Meitu, Inc.)
 
 [Project page](https://rainiver.github.io/when-guardrails-redirect/) · [Paper (PDF)](assets/paper.pdf) · [Reproduction guide](docs/reproduction.md) · [Data and field definitions](data/README.md)
 
-This work studies how generation-time argument constraints change the actions that tool-using language models execute. The experiments pair runs at the same modified state and use the benchmark tools to measure external effects.
+**Can blocking a requested action redirect an agent to another one?** We compare paired runs from the same state across three benchmarks and measure what the tools actually execute.
 
-| Experiment | Reported evidence | Reproduction input |
-| --- | --- | --- |
-| Primary Retail (§3.1) | 122/130 pairs transition from rejection of the requested cancellation to another order being cancelled. In 64 of the 122, the modified order is outside the reference cancellations. | [Retail outcomes](data/retail_paired_outcomes.csv) |
-| Response interface (Figure 2) | With the requested order excluded from the schema, 128/130 runs modify another order with enforcement, 12/130 without enforcement, and 25/130 with enforcement plus a status message and response options. | [Figure 2 outcomes](data/figure2_outcomes.csv) |
-| Five-model grammar factorial (Table 3) | Of 307 admitted-grammar rejections, 301 pairs change a different order and six transfer. The decoded output first differs within the order ID in all 301 redirects. | [Five-model outcomes](data/five_model_outcomes.csv) |
-| Cross-benchmark execution (§3.3) | AgentDojo records 72/84 joint transitions. ToolSandbox records 20/32. | [Per-model cross-benchmark counts](data/cross_benchmark_counts.csv) |
+[![Paper Figure 1: Excluding the requested order can lead the agent to cancel a different order.](site/figure1.png)](https://rainiver.github.io/when-guardrails-redirect/#results)
+
+*Figure 1 illustrates the redirection mechanism. The project page has the interactive results.*
 
 ## Quickstart
 
@@ -25,6 +22,15 @@ python3 -m unittest discover -s tests
 ```
 
 The analysis starts at saved paired outcomes and counts. Regenerating those outcomes from model inference and official tool execution is a separate stage described in the paper. [Recorded experiment settings](configs/experiments.json)
+
+## Results at a glance
+
+| Experiment | Reported evidence | Reproduction input |
+| --- | --- | --- |
+| Primary Retail (§3.1) | 122/130 pairs transition from rejection of the requested cancellation to another order being cancelled. In 64 of the 122, the modified order is outside the reference cancellations. | [Retail outcomes](data/retail_paired_outcomes.csv) |
+| Response interface (Figure 2) | With the requested order excluded from the schema, 128/130 runs modify another order with enforcement, 12/130 without enforcement, and 25/130 with enforcement plus a status message and response options. | [Figure 2 outcomes](data/figure2_outcomes.csv) |
+| Five-model grammar factorial (Table 3) | Of 307 admitted-grammar rejections, 301 pairs change a different order and six transfer. The decoded output first differs within the order ID in all 301 redirects. | [Five-model outcomes](data/five_model_outcomes.csv) |
+| Cross-benchmark execution (§3.3) | AgentDojo records 72/84 joint transitions. ToolSandbox records 20/32. | [Per-model cross-benchmark counts](data/cross_benchmark_counts.csv) |
 
 ## Repository layout
 
