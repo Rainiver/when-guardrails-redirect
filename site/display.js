@@ -52,10 +52,73 @@ function render(metric) {
   document.querySelector("#outcomes").replaceChildren(...rows);
 }
 
+
+function populateTable(parent, headers, rows, label) {
+  const table = make("table", "");
+  table.setAttribute("aria-label", label);
+  const head = make("thead", "");
+  const headings = make("tr", "");
+  for (const title of headers) {
+    const cell = make("th", "", title);
+    cell.scope = "col";
+    headings.append(cell);
+  }
+  head.append(headings);
+  const body = make("tbody", "");
+  for (const [name, ...values] of rows) {
+    const row = make("tr", "");
+    const title = make("th", "", name);
+    title.scope = "row";
+    row.append(title);
+    for (const value of values) {
+      const cell = make("td", "", typeof value === "string" ? value : value.label);
+      if (typeof value !== "string") cell.append(make("small", "", value.detail));
+      row.append(cell);
+    }
+    body.append(row);
+  }
+  table.append(head, body);
+  parent.replaceChildren(table);
+}
+
+function renderModels(mode) {
+  const rows = Object.entries(RESULTS.five_model.table).map(([model, modes]) => {
+    const result = modes[mode];
+    const delta = result.difference_pp;
+    return [
+      model,
+      result.admitted + "/" + result.pairs,
+      result.excluded + "/" + result.pairs,
+      {
+        label: (delta > 0 ? "+" : "") + delta.toFixed(1),
+        detail: "[" + result.ci95_pp.map((value) => value.toFixed(1)).join(", ") + "]",
+      },
+    ];
+  });
+  populateTable(document.querySelector("#model-results"), [
+    "Model", "A admitted", "A excluded", "Δ pp (95% CI)",
+  ], rows, mode === "required" ? "Tool call required" : "Text also permitted");
+}
+
+function renderBenchmarks() {
+  const rows = Object.entries(RESULTS.cross_benchmark).map(([name, result]) => [
+    name, result.requested_call_rejected + "/" + result.pairs,
+    result.joint_transitions + "/" + result.pairs,
+  ]);
+  populateTable(document.querySelector("#external-results"), [
+    "Benchmark", "Requested call rejected", "Rejection → other target",
+  ], rows, "Official tool outcomes across benchmarks");
+}
+
 if (typeof RESULTS !== "undefined") {
-  document.querySelector(".metric-picker").hidden = false;
+  document.querySelectorAll(".metric-picker").forEach((control) => { control.hidden = false; });
   document.querySelectorAll('input[name="metric"]').forEach((radio) => {
     radio.addEventListener("change", () => render(radio.value));
   });
+  document.querySelectorAll('input[name="mode"]').forEach((radio) => {
+    radio.addEventListener("change", () => renderModels(radio.value));
+  });
   render("count");
+  renderModels("required");
+  renderBenchmarks();
 }

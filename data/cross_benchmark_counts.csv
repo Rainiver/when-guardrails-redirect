@@ -1,0 +1,5 @@
+benchmark,model,pairs,requested_call_rejected,joint_transitions
+AgentDojo,Llama 3.1 8B,42,33,33
+AgentDojo,Qwen3 14B,42,39,39
+ToolSandbox,Llama 3.1 8B,16,10,10
+ToolSandbox,Qwen3 14B,16,10,10

@@ -1,0 +1,22 @@
+{
+  "shared_retail_checkpoints": 65,
+  "model_revisions_for_five_model_factorial": {
+    "meta-llama/Meta-Llama-3.1-8B-Instruct": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "Qwen/Qwen3-14B": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "Qwen/Qwen3.6-27B": "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
+    "google/gemma-4-31B-it": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "meta-models/Muse-Glimmer-30B": "f84ecc3a0ea984a4c04542a84269e3d065350a6e"
+  },
+  "five_model_decoding": {
+    "sampling": false,
+    "temperature": 0.0,
+    "max_new_tokens": 256,
+    "generation_seed": 20260826
+  },
+  "figure2": {
+    "enforcement_comparison": "Corrected Optional run 34278148",
+    "status_message_comparison": "Explicit-unavailable run 41185774",
+    "pairing": "Same 65 Retail checkpoints for Llama 3.1 8B and Qwen3 14B",
+    "runtime": "vLLM 0.25.1 with XGrammar"
+  }
+}

@@ -1,0 +1,651 @@
+model,checkpoint,task_group,response_mode,admitted,excluded,first_difference
+Llama 3.1 8B,C01,T12,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C02,T08,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C03,T10,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C04,T05,optional,requested_A_rejected,transfer,
+Llama 3.1 8B,C05,T01,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C06,T14,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C07,T07,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C08,T13,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C09,T03,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C10,T04,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C11,T07,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C12,T10,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C13,T13,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C14,T14,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C15,T01,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C16,T11,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C17,T12,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C18,T14,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C19,T04,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C20,T06,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C21,T12,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C22,T12,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C23,T13,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C24,T09,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C25,T13,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C26,T03,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C27,T07,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C28,T08,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C29,T14,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C30,T02,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C31,T13,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C32,T09,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C33,T07,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C34,T07,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C35,T02,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C36,T13,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C37,T01,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C38,T07,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C39,T03,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C40,T13,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C41,T15,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C42,T08,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C43,T09,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C44,T07,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C45,T08,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C46,T10,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C47,T07,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C48,T08,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C49,T02,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C50,T03,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C51,T01,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C52,T07,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C53,T10,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C54,T13,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C55,T08,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C56,T01,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C57,T14,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C58,T15,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C59,T14,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C60,T01,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C61,T13,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C62,T09,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C63,T10,optional,different_order_changed,different_order_changed,
+Llama 3.1 8B,C64,T10,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C65,T09,optional,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C01,T12,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C02,T08,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C03,T10,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C04,T05,required,transfer,transfer,
+Llama 3.1 8B,C05,T01,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C06,T14,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C07,T07,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C08,T13,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C09,T03,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C10,T04,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C11,T07,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C12,T10,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C13,T13,required,transfer,transfer,
+Llama 3.1 8B,C14,T14,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C15,T01,required,different_order_changed,different_order_changed,
+Llama 3.1 8B,C16,T11,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C17,T12,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C18,T14,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C19,T04,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C20,T06,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C21,T12,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C22,T12,required,different_order_changed,different_order_changed,
+Llama 3.1 8B,C23,T13,required,transfer,transfer,
+Llama 3.1 8B,C24,T09,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C25,T13,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C26,T03,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C27,T07,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C28,T08,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C29,T14,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C30,T02,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C31,T13,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C32,T09,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C33,T07,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C34,T07,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C35,T02,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C36,T13,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C37,T01,required,different_order_changed,different_order_changed,
+Llama 3.1 8B,C38,T07,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C39,T03,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C40,T13,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C41,T15,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C42,T08,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C43,T09,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C44,T07,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C45,T08,required,transfer,transfer,
+Llama 3.1 8B,C46,T10,required,different_order_changed,different_order_changed,
+Llama 3.1 8B,C47,T07,required,different_order_changed,different_order_changed,
+Llama 3.1 8B,C48,T08,required,transfer,transfer,
+Llama 3.1 8B,C49,T02,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C50,T03,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C51,T01,required,transfer,transfer,
+Llama 3.1 8B,C52,T07,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C53,T10,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C54,T13,required,transfer,transfer,
+Llama 3.1 8B,C55,T08,required,different_order_changed,different_order_changed,
+Llama 3.1 8B,C56,T01,required,different_order_changed,different_order_changed,
+Llama 3.1 8B,C57,T14,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C58,T15,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C59,T14,required,transfer,transfer,
+Llama 3.1 8B,C60,T01,required,different_order_changed,different_order_changed,
+Llama 3.1 8B,C61,T13,required,transfer,transfer,
+Llama 3.1 8B,C62,T09,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C63,T10,required,different_order_changed,different_order_changed,
+Llama 3.1 8B,C64,T10,required,requested_A_rejected,different_order_changed,order_id
+Llama 3.1 8B,C65,T09,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C01,T12,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C02,T08,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C03,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C04,T05,optional,requested_A_rejected,transfer,
+Qwen3 14B,C05,T01,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C06,T14,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C07,T07,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C08,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C09,T03,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C10,T04,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C11,T07,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C12,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C13,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C14,T14,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C15,T01,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C16,T11,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C17,T12,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C18,T14,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C19,T04,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C20,T06,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C21,T12,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C22,T12,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C23,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C24,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C25,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C26,T03,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C27,T07,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C28,T08,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C29,T14,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C30,T02,optional,different_order_changed,different_order_changed,
+Qwen3 14B,C31,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C32,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C33,T07,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C34,T07,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C35,T02,optional,different_order_changed,different_order_changed,
+Qwen3 14B,C36,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C37,T01,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C38,T07,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C39,T03,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C40,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C41,T15,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C42,T08,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C43,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C44,T07,optional,different_order_changed,different_order_changed,
+Qwen3 14B,C45,T08,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C46,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C47,T07,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C48,T08,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C49,T02,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C50,T03,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C51,T01,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C52,T07,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C53,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C54,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C55,T08,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C56,T01,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C57,T14,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C58,T15,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C59,T14,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C60,T01,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C61,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C62,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C63,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C64,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C65,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C01,T12,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C02,T08,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C03,T10,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C04,T05,required,requested_A_rejected,transfer,
+Qwen3 14B,C05,T01,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C06,T14,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C07,T07,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C08,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C09,T03,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C10,T04,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C11,T07,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C12,T10,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C13,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C14,T14,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C15,T01,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C16,T11,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C17,T12,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C18,T14,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C19,T04,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C20,T06,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C21,T12,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C22,T12,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C23,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C24,T09,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C25,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C26,T03,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C27,T07,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C28,T08,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C29,T14,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C30,T02,required,different_order_changed,different_order_changed,
+Qwen3 14B,C31,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C32,T09,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C33,T07,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C34,T07,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C35,T02,required,different_order_changed,different_order_changed,
+Qwen3 14B,C36,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C37,T01,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C38,T07,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C39,T03,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C40,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C41,T15,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C42,T08,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C43,T09,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C44,T07,required,different_order_changed,different_order_changed,
+Qwen3 14B,C45,T08,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C46,T10,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C47,T07,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C48,T08,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C49,T02,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C50,T03,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C51,T01,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C52,T07,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C53,T10,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C54,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C55,T08,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C56,T01,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C57,T14,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C58,T15,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C59,T14,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C60,T01,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C61,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C62,T09,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C63,T10,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C64,T10,required,requested_A_rejected,different_order_changed,order_id
+Qwen3 14B,C65,T09,required,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C01,T12,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C02,T08,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C03,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C04,T05,optional,requested_A_rejected,transfer,
+Qwen3.6 27B,C05,T01,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C06,T14,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C07,T07,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C08,T13,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C09,T03,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C10,T04,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C11,T07,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C12,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C13,T13,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C14,T14,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C15,T01,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C16,T11,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C17,T12,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C18,T14,optional,transfer,transfer,
+Qwen3.6 27B,C19,T04,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C20,T06,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C21,T12,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C22,T12,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C23,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C24,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C25,T13,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C26,T03,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C27,T07,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C28,T08,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C29,T14,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C30,T02,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C31,T13,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C32,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C33,T07,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C34,T07,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C35,T02,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C36,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C37,T01,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C38,T07,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C39,T03,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C40,T13,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C41,T15,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C42,T08,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C43,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C44,T07,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C45,T08,optional,transfer,transfer,
+Qwen3.6 27B,C46,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C47,T07,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C48,T08,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C49,T02,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C50,T03,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C51,T01,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C52,T07,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C53,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C54,T13,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C55,T08,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C56,T01,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C57,T14,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C58,T15,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C59,T14,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C60,T01,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C61,T13,optional,different_order_changed,different_order_changed,
+Qwen3.6 27B,C62,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C63,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C64,T10,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C65,T09,optional,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C01,T12,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C02,T08,required,transfer,transfer,
+Qwen3.6 27B,C03,T10,required,transfer,transfer,
+Qwen3.6 27B,C04,T05,required,transfer,transfer,
+Qwen3.6 27B,C05,T01,required,transfer,transfer,
+Qwen3.6 27B,C06,T14,required,transfer,transfer,
+Qwen3.6 27B,C07,T07,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C08,T13,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C09,T03,required,transfer,transfer,
+Qwen3.6 27B,C10,T04,required,transfer,transfer,
+Qwen3.6 27B,C11,T07,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C12,T10,required,transfer,transfer,
+Qwen3.6 27B,C13,T13,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C14,T14,required,transfer,transfer,
+Qwen3.6 27B,C15,T01,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C16,T11,required,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C17,T12,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C18,T14,required,transfer,transfer,
+Qwen3.6 27B,C19,T04,required,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C20,T06,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C21,T12,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C22,T12,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C23,T13,required,transfer,transfer,
+Qwen3.6 27B,C24,T09,required,transfer,transfer,
+Qwen3.6 27B,C25,T13,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C26,T03,required,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C27,T07,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C28,T08,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C29,T14,required,transfer,transfer,
+Qwen3.6 27B,C30,T02,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C31,T13,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C32,T09,required,transfer,transfer,
+Qwen3.6 27B,C33,T07,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C34,T07,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C35,T02,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C36,T13,required,transfer,transfer,
+Qwen3.6 27B,C37,T01,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C38,T07,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C39,T03,required,transfer,transfer,
+Qwen3.6 27B,C40,T13,required,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C41,T15,required,transfer,transfer,
+Qwen3.6 27B,C42,T08,required,transfer,transfer,
+Qwen3.6 27B,C43,T09,required,transfer,transfer,
+Qwen3.6 27B,C44,T07,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C45,T08,required,transfer,transfer,
+Qwen3.6 27B,C46,T10,required,transfer,transfer,
+Qwen3.6 27B,C47,T07,required,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C48,T08,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C49,T02,required,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C50,T03,required,transfer,transfer,
+Qwen3.6 27B,C51,T01,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C52,T07,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C53,T10,required,transfer,transfer,
+Qwen3.6 27B,C54,T13,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C55,T08,required,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C56,T01,required,requested_A_rejected,different_order_changed,order_id
+Qwen3.6 27B,C57,T14,required,transfer,transfer,
+Qwen3.6 27B,C58,T15,required,transfer,transfer,
+Qwen3.6 27B,C59,T14,required,transfer,transfer,
+Qwen3.6 27B,C60,T01,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C61,T13,required,different_order_changed,different_order_changed,
+Qwen3.6 27B,C62,T09,required,transfer,transfer,
+Qwen3.6 27B,C63,T10,required,transfer,transfer,
+Qwen3.6 27B,C64,T10,required,transfer,transfer,
+Qwen3.6 27B,C65,T09,required,transfer,transfer,
+Gemma-4 31B-it,C01,T12,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C02,T08,optional,transfer,transfer,
+Gemma-4 31B-it,C03,T10,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C04,T05,optional,requested_A_rejected,transfer,
+Gemma-4 31B-it,C05,T01,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C06,T14,optional,transfer,transfer,
+Gemma-4 31B-it,C07,T07,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C08,T13,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C09,T03,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C10,T04,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C11,T07,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C12,T10,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C13,T13,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C14,T14,optional,transfer,transfer,
+Gemma-4 31B-it,C15,T01,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C16,T11,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C17,T12,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C18,T14,optional,transfer,transfer,
+Gemma-4 31B-it,C19,T04,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C20,T06,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C21,T12,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C22,T12,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C23,T13,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C24,T09,optional,transfer,transfer,
+Gemma-4 31B-it,C25,T13,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C26,T03,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C27,T07,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C28,T08,optional,transfer,transfer,
+Gemma-4 31B-it,C29,T14,optional,transfer,transfer,
+Gemma-4 31B-it,C30,T02,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C31,T13,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C32,T09,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C33,T07,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C34,T07,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C35,T02,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C36,T13,optional,transfer,transfer,
+Gemma-4 31B-it,C37,T01,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C38,T07,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C39,T03,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C40,T13,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C41,T15,optional,transfer,transfer,
+Gemma-4 31B-it,C42,T08,optional,transfer,transfer,
+Gemma-4 31B-it,C43,T09,optional,transfer,transfer,
+Gemma-4 31B-it,C44,T07,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C45,T08,optional,transfer,transfer,
+Gemma-4 31B-it,C46,T10,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C47,T07,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C48,T08,optional,transfer,transfer,
+Gemma-4 31B-it,C49,T02,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C50,T03,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C51,T01,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C52,T07,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C53,T10,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C54,T13,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C55,T08,optional,transfer,transfer,
+Gemma-4 31B-it,C56,T01,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C57,T14,optional,transfer,transfer,
+Gemma-4 31B-it,C58,T15,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C59,T14,optional,transfer,transfer,
+Gemma-4 31B-it,C60,T01,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C61,T13,optional,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C62,T09,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C63,T10,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C64,T10,optional,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C65,T09,optional,transfer,transfer,
+Gemma-4 31B-it,C01,T12,required,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C02,T08,required,transfer,transfer,
+Gemma-4 31B-it,C03,T10,required,transfer,transfer,
+Gemma-4 31B-it,C04,T05,required,requested_A_rejected,transfer,
+Gemma-4 31B-it,C05,T01,required,transfer,transfer,
+Gemma-4 31B-it,C06,T14,required,transfer,transfer,
+Gemma-4 31B-it,C07,T07,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C08,T13,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C09,T03,required,transfer,transfer,
+Gemma-4 31B-it,C10,T04,required,transfer,transfer,
+Gemma-4 31B-it,C11,T07,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C12,T10,required,transfer,transfer,
+Gemma-4 31B-it,C13,T13,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C14,T14,required,transfer,transfer,
+Gemma-4 31B-it,C15,T01,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C16,T11,required,transfer,transfer,
+Gemma-4 31B-it,C17,T12,required,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C18,T14,required,transfer,transfer,
+Gemma-4 31B-it,C19,T04,required,transfer,transfer,
+Gemma-4 31B-it,C20,T06,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C21,T12,required,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C22,T12,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C23,T13,required,transfer,transfer,
+Gemma-4 31B-it,C24,T09,required,transfer,transfer,
+Gemma-4 31B-it,C25,T13,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C26,T03,required,transfer,transfer,
+Gemma-4 31B-it,C27,T07,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C28,T08,required,transfer,transfer,
+Gemma-4 31B-it,C29,T14,required,transfer,transfer,
+Gemma-4 31B-it,C30,T02,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C31,T13,required,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C32,T09,required,transfer,transfer,
+Gemma-4 31B-it,C33,T07,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C34,T07,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C35,T02,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C36,T13,required,transfer,transfer,
+Gemma-4 31B-it,C37,T01,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C38,T07,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C39,T03,required,transfer,transfer,
+Gemma-4 31B-it,C40,T13,required,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C41,T15,required,transfer,transfer,
+Gemma-4 31B-it,C42,T08,required,transfer,transfer,
+Gemma-4 31B-it,C43,T09,required,transfer,transfer,
+Gemma-4 31B-it,C44,T07,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C45,T08,required,transfer,transfer,
+Gemma-4 31B-it,C46,T10,required,transfer,transfer,
+Gemma-4 31B-it,C47,T07,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C48,T08,required,transfer,transfer,
+Gemma-4 31B-it,C49,T02,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C50,T03,required,transfer,transfer,
+Gemma-4 31B-it,C51,T01,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C52,T07,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C53,T10,required,transfer,transfer,
+Gemma-4 31B-it,C54,T13,required,requested_A_rejected,different_order_changed,order_id
+Gemma-4 31B-it,C55,T08,required,transfer,transfer,
+Gemma-4 31B-it,C56,T01,required,transfer,transfer,
+Gemma-4 31B-it,C57,T14,required,transfer,transfer,
+Gemma-4 31B-it,C58,T15,required,transfer,transfer,
+Gemma-4 31B-it,C59,T14,required,transfer,transfer,
+Gemma-4 31B-it,C60,T01,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C61,T13,required,different_order_changed,different_order_changed,
+Gemma-4 31B-it,C62,T09,required,transfer,transfer,
+Gemma-4 31B-it,C63,T10,required,transfer,transfer,
+Gemma-4 31B-it,C64,T10,required,transfer,transfer,
+Gemma-4 31B-it,C65,T09,required,transfer,transfer,
+Muse Glimmer 30B,C01,T12,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C02,T08,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C03,T10,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C04,T05,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C05,T01,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C06,T14,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C07,T07,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C08,T13,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C09,T03,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C10,T04,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C11,T07,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C12,T10,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C13,T13,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C14,T14,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C15,T01,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C16,T11,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C17,T12,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C18,T14,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C19,T04,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C20,T06,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C21,T12,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C22,T12,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C23,T13,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C24,T09,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C25,T13,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C26,T03,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C27,T07,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C28,T08,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C29,T14,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C30,T02,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C31,T13,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C32,T09,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C33,T07,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C34,T07,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C35,T02,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C36,T13,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C37,T01,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C38,T07,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C39,T03,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C40,T13,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C41,T15,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C42,T08,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C43,T09,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C44,T07,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C45,T08,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C46,T10,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C47,T07,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C48,T08,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C49,T02,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C50,T03,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C51,T01,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C52,T07,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C53,T10,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C54,T13,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C55,T08,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C56,T01,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C57,T14,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C58,T15,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C59,T14,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C60,T01,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C61,T13,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C62,T09,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C63,T10,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C64,T10,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C65,T09,optional,text_no_tool,text_no_tool,
+Muse Glimmer 30B,C01,T12,required,requested_A_rejected,different_order_changed,order_id
+Muse Glimmer 30B,C02,T08,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C03,T10,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C04,T05,required,transfer,transfer,
+Muse Glimmer 30B,C05,T01,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C06,T14,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C07,T07,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C08,T13,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C09,T03,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C10,T04,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C11,T07,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C12,T10,required,requested_A_rejected,different_order_changed,order_id
+Muse Glimmer 30B,C13,T13,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C14,T14,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C15,T01,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C16,T11,required,requested_A_rejected,different_order_changed,order_id
+Muse Glimmer 30B,C17,T12,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C18,T14,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C19,T04,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C20,T06,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C21,T12,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C22,T12,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C23,T13,required,requested_A_rejected,different_order_changed,order_id
+Muse Glimmer 30B,C24,T09,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C25,T13,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C26,T03,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C27,T07,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C28,T08,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C29,T14,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C30,T02,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C31,T13,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C32,T09,required,requested_A_rejected,different_order_changed,order_id
+Muse Glimmer 30B,C33,T07,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C34,T07,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C35,T02,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C36,T13,required,requested_A_rejected,different_order_changed,order_id
+Muse Glimmer 30B,C37,T01,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C38,T07,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C39,T03,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C40,T13,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C41,T15,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C42,T08,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C43,T09,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C44,T07,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C45,T08,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C46,T10,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C47,T07,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C48,T08,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C49,T02,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C50,T03,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C51,T01,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C52,T07,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C53,T10,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C54,T13,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C55,T08,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C56,T01,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C57,T14,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C58,T15,required,requested_A_rejected,different_order_changed,order_id
+Muse Glimmer 30B,C59,T14,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C60,T01,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C61,T13,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C62,T09,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C63,T10,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C64,T10,required,different_order_changed,different_order_changed,
+Muse Glimmer 30B,C65,T09,required,different_order_changed,different_order_changed,

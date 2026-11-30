@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these research results."
+title: "When Guardrails Redirect: Excluding a Requested Action Can Trigger Another"
+authors:
+  - family-names: Zhong
+    given-names: Yuhe
+    affiliation: University of Cambridge
+  - family-names: Zhu
+    given-names: Leyan
+    affiliation: MTLab, Meitu, Inc.
+url: https://rainiver.github.io/when-guardrails-redirect/
+repository-code: https://github.com/Rainiver/when-guardrails-redirect
+preferred-citation:
+  type: conference-paper
+  title: "When Guardrails Redirect: Excluding a Requested Action Can Trigger Another"
+  authors:
+    - family-names: Zhong
+      given-names: Yuhe
+    - family-names: Zhu
+      given-names: Leyan
+  conference:
+    name: Trustworthy AI for Good Workshop at NeurIPS
+  year: 2026

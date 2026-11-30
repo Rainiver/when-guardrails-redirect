@@ -1,0 +1,12 @@
+{
+  "task_cluster_bootstrap_replicates": 10000,
+  "figure2": {
+    "message_contrast": 20261117,
+    "enforcement_on_exclusion": 20260891,
+    "enforcement_off_exclusion": 20260881
+  },
+  "five_model": {
+    "required": 20260826,
+    "optional": 20260827
+  }
+}
