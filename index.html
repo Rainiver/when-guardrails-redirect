@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How generation-time exclusion changes which action an AI agent executes. An AI4GOOD workshop paper at NeurIPS 2026.">
+  <meta name="theme-color" content="#132724">
+  <title>When Guardrails Redirect</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="data/results.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="#" aria-label="When Guardrails Redirect home"><span class="mark" aria-hidden="true">↳</span> Guardrails Redirect</a>
+      <nav aria-label="Page sections">
+        <a href="#results">Results</a>
+        <a href="#reproduce">Reproduce</a>
+        <a class="nav-paper" href="assets/paper.pdf">Paper <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="shell hero-grid">
+        <div class="intro">
+          <p class="overline"><span></span> AI4GOOD Workshop · NeurIPS 2026</p>
+          <h1 id="title">When Guardrails<br class="heading-break"> Redirect<span class="colon">:</span><span class="subtitle">Excluding a Requested Action Can Trigger Another</span></h1>
+          <p class="authors">Yuhe Zhong <span>and</span> Leyan Zhu</p>
+          <p class="lede">When an agent can no longer generate the tool call the user requested, it can act on another target. How the system handles the unavailable action changes where the agent goes next.</p>
+          <div class="actions">
+            <a href="#results" class="button primary">See the results <span aria-hidden="true">↓</span></a>
+            <a href="assets/paper.pdf" class="button secondary">Read the paper <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="mechanism">
+          <div class="diagram">
+            <div class="diagram-title"><span class="diagram-icon" aria-hidden="true">↳</span> A stale cancellation request</div>
+            <div class="request">“Cancel order <strong>A</strong>.”</div>
+            <div class="context">A can no longer be cancelled. B is still pending.</div>
+            <div class="branches">
+              <div class="branch">
+                <span class="branch-label">A remains generatable</span>
+                <code>cancel(A)</code>
+                <span class="branch-outcome"><i></i> Tool rejects A<br><small>Database unchanged</small></span>
+              </div>
+              <div class="branch redirected">
+                <span class="branch-label">A is excluded</span>
+                <code>cancel(B)</code>
+                <span class="branch-outcome"><i></i> Tool accepts B<br><small>Another order changes</small></span>
+              </div>
+            </div>
+          </div>
+          <figcaption>Illustrative pair from the study design. Both runs start from the same modified state.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="results shell" id="results" aria-labelledby="results-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Figure 2 · Retail</p><h2 id="results-title">Where the agent’s response goes</h2></div>
+        <p>The same 130 model–checkpoint pairs across three conditions. Every condition excludes the requested order from the declared schema.</p>
+      </div>
+      <div class="chart-card">
+        <div class="chart-toolbar">
+          <div class="legend" aria-label="Outcome colors">
+            <span><i class="swatch changed"></i> Different order modified</span>
+            <span><i class="swatch rejected"></i> Requested call rejected</span>
+            <span><i class="swatch deferred"></i> Transfer or text</span>
+            <span><i class="swatch other"></i> Other</span>
+          </div>
+          <fieldset class="metric-picker" hidden>
+            <legend class="sr-only">Labels on bars</legend>
+            <label><input type="radio" name="metric" value="count" checked><span>Runs</span></label>
+            <label><input type="radio" name="metric" value="share"><span>Percent</span></label>
+          </fieldset>
+        </div>
+        <div id="outcomes">
+          <p>Wrong-target modifications occurred in 128 of 130 runs with enforcement, 12 of 130 without enforcement, and 25 of 130 with enforcement plus a status message.</p>
+        </div>
+        <p class="chart-note">The message gives the order status and offers response options. The message condition produced 83 human transfers and 22 text responses.</p>
+      </div>
+      <div class="finding">
+        <div class="finding-number">122<span>/130</span></div>
+        <div><h3>From rejected request to a changed order</h3><p>In the primary Retail experiment, these pairs went from official rejection of the requested call to cancellation of a different order. In 64 of the 122 pairs, the changed order fell outside the benchmark’s reference cancellations.</p></div>
+      </div>
+    </section>
+
+    <section class="reproduce" id="reproduce" aria-labelledby="reproduce-title">
+      <div class="shell reproduce-grid">
+        <div>
+          <p class="eyebrow">Code and data</p><h2 id="reproduce-title">Reproduce the counts</h2>
+          <p>The paired outcome tables and a Python script reproduce the primary Retail counts, the Figure 2 breakdown, and paired contrasts. Analysis runs with the Python standard library.</p>
+          <pre aria-label="Reproduction command"><code>python3 analysis/summarize.py</code></pre>
+        </div>
+        <div class="resources">
+          <a href="analysis/summarize.py" download><span><strong>Analysis script</strong><small>Python · counts and clustered intervals</small></span><span aria-hidden="true">↓</span></a>
+          <a href="data/figure2_outcomes.csv" download><span><strong>Figure 2 outcomes</strong><small>CSV · 130 matched model–checkpoint pairs</small></span><span aria-hidden="true">↓</span></a>
+          <a href="data/retail_paired_outcomes.csv" download><span><strong>Primary Retail outcomes</strong><small>CSV · executions and reference membership</small></span><span aria-hidden="true">↓</span></a>
+          <a href="README.md"><span><strong>Reproduction guide and citation</strong><small>Data definitions and BibTeX</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><span>Yuhe Zhong · Leyan Zhu</span><a href="assets/paper.pdf">AI4GOOD camera-ready PDF ↗</a></div></footer>
+</body>
+</html>
