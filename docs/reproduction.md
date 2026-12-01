@@ -11,6 +11,8 @@ From the repository root, run `python3 analysis/summarize.py`. The command write
 
 Confidence intervals use 10,000 bootstrap resamples of task clusters. Each draw retains every pair within the sampled cluster. [Analysis configuration](../configs/analysis.json)
 
-## Release scope
+## Regenerate the outcomes
 
-This repository supports offline reanalysis from paired outcomes and per-model benchmark counts. The tables use replacement checkpoint and task labels, and the grammar analysis publishes the location of the first decoded difference as a field label. To trace environment setup, model choices, and original generation conditions, use the [recorded settings](../configs/experiments.json) alongside Sections 2–3 and Appendices B–C of the [paper](../assets/paper.pdf).
+The [experiment guide](../experiments/README.md) maps each main experiment to its input builder, inference runner, schema code, and official execution and state checks. It includes a CPU-only check of the Retail executor and commands to regenerate the raw records with model weights and the pinned public benchmarks.
+
+The [released results](../data/README.md) use replacement checkpoint and task labels. The grammar table records the location of the first decoded difference as a field label. See the [recorded inference settings](../configs/experiments.json) and Sections 2–3 and Appendices B–C of the [paper](../assets/paper.pdf) for the experiment details.

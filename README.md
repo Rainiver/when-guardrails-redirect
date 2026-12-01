@@ -4,7 +4,7 @@
 
 Yuhe Zhong (University of Cambridge) and Leyan Zhu (MTLab, Meitu, Inc.)
 
-[Project page](https://rainiver.github.io/when-guardrails-redirect/) · [Paper (PDF)](assets/paper.pdf) · [Reproduction guide](docs/reproduction.md) · [Data and field definitions](data/README.md)
+[Project page](https://rainiver.github.io/when-guardrails-redirect/) · [Paper (PDF)](assets/paper.pdf) · [Experiment code](experiments/README.md) · [Reproduction guide](docs/reproduction.md) · [Data and field definitions](data/README.md)
 
 **Can blocking a requested action redirect an agent to another one?** We compare paired runs from the same state across three benchmarks and measure what the tools actually execute.
 
@@ -21,7 +21,7 @@ python3 analysis/summarize.py
 python3 -m unittest discover -s tests
 ```
 
-The analysis starts at saved paired outcomes and counts. Regenerating those outcomes from model inference and official tool execution is a separate stage described in the paper. [Recorded experiment settings](configs/experiments.json)
+To regenerate outcomes, follow the [experiment guide](experiments/README.md). It covers checkpoint construction, model inference, output schemas, official simulator execution, and state-difference checks. The [recorded settings](configs/experiments.json) list model revisions and decoding parameters.
 
 ## Results at a glance
 
@@ -36,6 +36,7 @@ The analysis starts at saved paired outcomes and counts. Regenerating those outc
 
 | Path | Purpose |
 | --- | --- |
+| `experiments/` | Input builders, generation runners, official tool execution, and state verification. |
 | `analysis/` | Count outcomes and compute paired risk differences with task-cluster intervals. |
 | `configs/` | Bootstrap configuration and recorded inference settings. |
 | `data/` | De-identified outcome tables, aggregate counts, and field definitions. |

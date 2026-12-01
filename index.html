@@ -130,11 +130,12 @@
       <div>
         <p class="kicker">Research artifact</p>
         <h2>Reproduce the reported results</h2>
-        <p>The release includes the paired execution outcomes, recorded experiment settings, and a standard-library Python analysis. The replayed statistics cover Retail, the Figure 2 contrasts, the five-model table and the cross-benchmark counts.</p>
+        <p>Run the released experiments from checkpoint construction and model generation through official tool execution and state comparison. Use the paired outcomes to recompute the reported counts and intervals on CPU.</p>
         <pre><code>python3 analysis/summarize.py</code></pre>
         <a class="text-link" href="https://github.com/Rainiver/when-guardrails-redirect/blob/main/docs/reproduction.md">Read the reproduction guide <span aria-hidden="true">↗</span></a>
       </div>
       <div class="files">
+        <a href="https://github.com/Rainiver/when-guardrails-redirect/tree/main/experiments"><span><strong>Experiment code</strong><small>Model inference, schemas and official state checks</small></span><span aria-hidden="true">↗</span></a>
         <a href="analysis/summarize.py" download><span><strong>Analysis script</strong><small>Counts, paired effects and task-cluster intervals</small></span><span aria-hidden="true">↓</span></a>
         <a href="data/figure2_outcomes.csv" download><span><strong>Figure 2 paired outcomes</strong><small>130 model–checkpoint rows</small></span><span aria-hidden="true">↓</span></a>
         <a href="data/five_model_outcomes.csv" download><span><strong>Five-model paired outcomes</strong><small>650 model–checkpoint–mode rows</small></span><span aria-hidden="true">↓</span></a>

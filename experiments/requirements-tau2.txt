@@ -1,0 +1,10 @@
+# Minimal pinned environment for CI-ESR execution against tau2 v1.0.1.
+addict==2.4.0
+deepdiff==8.6.2
+docstring-parser==0.17.0
+loguru==0.7.3
+pydantic==2.12.4
+python-dotenv==1.2.1
+PyYAML==6.0.3
+toml==0.10.2
+typing-extensions==4.15.0

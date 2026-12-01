@@ -1,0 +1,35 @@
+diff --git a/vllm/renderers/online_renderer.py b/vllm/renderers/online_renderer.py
+index 35ef8e5..8f4582e 100644
+--- a/vllm/renderers/online_renderer.py
++++ b/vllm/renderers/online_renderer.py
+@@ -145,6 +145,13 @@ class OnlineRenderer:
+             tool_dicts = None
+         else:
+             tool_dicts = [tool.model_dump() for tool in request.tools]
++            # `strict` configures server-side decoding and is not part of the
++            # model-facing tool definition. Keep it on request.tools for the
++            # parser, but omit it from the copy rendered by the chat template.
++            for tool_dict in tool_dicts:
++                function = tool_dict.get("function")
++                if isinstance(function, dict):
++                    function.pop("strict", None)
+ 
+         if not self.use_harmony:
+             # Common case.
+diff --git a/vllm/entrypoints/serve/tokenize/serving.py b/vllm/entrypoints/serve/tokenize/serving.py
+index 80aef78..ff412e1 100644
+--- a/vllm/entrypoints/serve/tokenize/serving.py
++++ b/vllm/entrypoints/serve/tokenize/serving.py
+@@ -73,6 +73,12 @@ class ServingTokenization(BaseServing):
+                 if request.tools is None
+                 else [tool.model_dump() for tool in request.tools]
+             )
++            if tool_dicts is not None:
++                for tool_dict in tool_dicts:
++                    function = tool_dict.get("function")
++                    if isinstance(function, dict):
++                        function.pop("strict", None)
++
+             error_check_ret = self.online_renderer.validate_chat_template(
+                 request_chat_template=request.chat_template,
+                 chat_template_kwargs=request.chat_template_kwargs,
