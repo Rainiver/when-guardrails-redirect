@@ -1,6 +1,6 @@
 # Reproduce the paper's result tables
 
-From the repository root, run `python3 analysis/summarize.py`. The command writes JSON to standard output. Add `--update-site` to regenerate the site's data file, and run `python3 -m unittest discover -s tests` to check the reported counts and intervals.
+From the repository root, run `python3 experiments/run.py results`. The command writes JSON to standard output. Run `python3 -m unittest discover -s tests` to check the reported counts and intervals. To regenerate the site data file, run `python3 analysis/summarize.py --update-site`.
 
 ## Which comparison is which?
 

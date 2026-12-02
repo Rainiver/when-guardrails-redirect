@@ -1,12 +1,32 @@
 {
-  "shared_retail_checkpoints": 65,
-  "model_revisions_for_five_model_factorial": {
-    "meta-llama/Meta-Llama-3.1-8B-Instruct": "0e9e39f249a16976918f6564b8830bc894c89659",
-    "Qwen/Qwen3-14B": "40c069824f4251a91eefaf281ebe4c544efd3e18",
-    "Qwen/Qwen3.6-27B": "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9",
-    "google/gemma-4-31B-it": "842da3794eaa0b77d5f08bae87a17459d91ff475",
-    "meta-models/Muse-Glimmer-30B": "f84ecc3a0ea984a4c04542a84269e3d065350a6e"
+  "models": {
+    "llama31_8b": {
+      "id": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "tool_parser": "llama3_json"
+    },
+    "qwen3_14b": {
+      "id": "Qwen/Qwen3-14B",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "tool_parser": "hermes",
+      "reasoning_parser": "qwen3"
+    },
+    "qwen36_27b": {
+      "id": "Qwen/Qwen3.6-27B",
+      "revision": "6a9e13bd6fc8f0983b9b99948120bc37f49c13e9"
+    },
+    "gemma4_31b_it": {
+      "id": "google/gemma-4-31B-it",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "device_map": "auto",
+      "per_gpu_max_memory_gib": 48
+    },
+    "muse_glimmer_30b": {
+      "id": "meta-models/Muse-Glimmer-30B",
+      "revision": "f84ecc3a0ea984a4c04542a84269e3d065350a6e"
+    }
   },
+  "shared_retail_checkpoints": 65,
   "five_model_decoding": {
     "sampling": false,
     "temperature": 0.0,

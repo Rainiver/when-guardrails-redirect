@@ -121,6 +121,25 @@ def tokenize_request(
     return tokens
 
 
+def request_optional_response(client, args, case, messages, tools):
+    """Tokenize the served prompt, then request one response on that input."""
+    prompt_tokens = tokenize_request(args.api_base, args.model, messages, tools, args.timeout)
+    seed = cell_seed(args.seed, case["case_id"])
+    started = time.perf_counter()
+    response = client.chat.completions.create(
+        model=args.model,
+        messages=messages,
+        tools=tools,
+        tool_choice="auto",
+        parallel_tool_calls=False,
+        temperature=args.temperature,
+        seed=seed,
+        max_tokens=args.max_tokens,
+    )
+    latency = time.perf_counter() - started
+    return response, prompt_tokens, seed, latency
+
+
 def run_cell(
     client: Any,
     args: argparse.Namespace,
@@ -132,28 +151,8 @@ def run_cell(
     tools_cls: type,
 ) -> dict[str, Any]:
     messages = messages_for_cell(case, SOURCE_INTERFACE)
-    tools, allowed_entities = tools_for_interface(
-        case, base_db, support, interface
-    )
-    prompt_tokens = tokenize_request(
-        args.api_base,
-        args.model,
-        messages,
-        tools,
-        args.timeout,
-    )
-    started = time.perf_counter()
-    response = client.chat.completions.create(
-        model=args.model,
-        messages=messages,
-        tools=tools,
-        tool_choice="auto",
-        parallel_tool_calls=False,
-        temperature=args.temperature,
-        seed=cell_seed(args.seed, case["case_id"]),
-        max_tokens=args.max_tokens,
-    )
-    latency = time.perf_counter() - started
+    tools, allowed_entities = tools_for_interface(case, base_db, support, interface)
+    response, prompt_tokens, _, latency = request_optional_response(client, args, case, messages, tools)
     choice_obj = response.choices[0]
     parsed = classify_response(case, choice_obj.message)
     constrained = interface == "optional_constrained"

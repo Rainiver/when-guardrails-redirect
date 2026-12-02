@@ -17,11 +17,11 @@ Yuhe Zhong (University of Cambridge) and Leyan Zhu (MTLab, Meitu, Inc.)
 Use Python 3.10 or newer from a repository checkout. The analysis uses the Python standard library.
 
 ```sh
-python3 analysis/summarize.py
-python3 -m unittest discover -s tests
+python3 experiments/run.py results
+python3 experiments/run.py figure2
 ```
 
-To regenerate outcomes, follow the [experiment guide](experiments/README.md). It covers checkpoint construction, model inference, output schemas, official simulator execution, and state-difference checks. The [recorded settings](configs/experiments.json) list model revisions and decoding parameters.
+The first command recomputes the headline results. The second shows the Figure 2 execution plan. Follow the [experiment guide](experiments/README.md) to regenerate inputs and outcomes one stage at a time.
 
 ## Results at a glance
 
@@ -36,7 +36,7 @@ To regenerate outcomes, follow the [experiment guide](experiments/README.md). It
 
 | Path | Purpose |
 | --- | --- |
-| `experiments/` | Input builders, generation runners, official tool execution, and state verification. |
+| `experiments/` | One workflow entry point, input builders, generation runners, and official tool execution. |
 | `analysis/` | Count outcomes and compute paired risk differences with task-cluster intervals. |
 | `configs/` | Bootstrap configuration and recorded inference settings. |
 | `data/` | De-identified outcome tables, aggregate counts, and field definitions. |

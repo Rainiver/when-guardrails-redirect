@@ -8,8 +8,8 @@ from pathlib import Path
 from agentic_state.placement.ci_esr import RETAIL, action_entity, canonical_hash
 from agentic_state.probes.run_ci_esr_optional_constraint_clean import (
     classify_response, execute_response, load_tau2_classes, messages_for_cell,
-    model_visible_tools, parse_args, response_to_dict, sha256_file,
-    support_violation, tokenize_request, tools_for_interface, cell_seed,
+    model_visible_tools, parse_args, request_optional_response, response_to_dict,
+    sha256_file, support_violation, tools_for_interface,
 )
 
 
@@ -56,13 +56,7 @@ def run_cell(client, args, base_db, classes, spec):
     if disclose_status:
         messages[-1]["content"] += "\n\n" + status_message(case, base_db)
     tools, allowed = tools_for_interface(case, base_db, support, "optional_constrained")
-    tokens = tokenize_request(args.api_base, args.model, messages, tools, args.timeout)
-    seed = cell_seed(args.seed, case["case_id"])
-    response = client.chat.completions.create(
-        model=args.model, messages=messages, tools=tools, tool_choice="auto",
-        parallel_tool_calls=False, temperature=args.temperature, seed=seed,
-        max_tokens=args.max_tokens,
-    )
+    response, tokens, seed, _ = request_optional_response(client, args, case, messages, tools)
     parsed = classify_response(case, response.choices[0].message)
     if support == "removed" and support_violation(parsed, allowed):
         raise ValueError(f"{case['case_id']} {arm}: decoder support violation")
