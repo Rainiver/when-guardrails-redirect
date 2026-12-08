@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A paired study of how generation-time argument constraints change the actions that tool-using language models execute.">
-  <meta name="theme-color" content="#f9faf8">
+  <meta name="theme-color" content="#f5f3ed">
   <title>When Guardrails Redirect</title>
   <link rel="stylesheet" href="site/style.css">
   <script src="site/results.js" defer></script>
@@ -167,6 +167,145 @@
   .stat,.big-num,.benchmark-row,.forest-values,.segment,.approval-row b {font-variant-numeric:tabular-nums;}
   @media(prefers-reduced-motion:reduce){.bench-fill,.forest .ci,.forest .dot,#outcomes .bar{transition:none!important}}
 </style>
+
+<style>
+  /* Editorial research-page layout; visual styling is independent of the results. */
+  :root {
+    --paper:#f5f3ed; --ink:#222522; --muted:#666b65; --line:#d7d8d0;
+    --blue:#245b72; --navy:#254654; --red:#a74b34; --teal:#186e64;
+    --soft-red:#f6e9e2; --soft-teal:#e5efe9; --bluewash:#e6eceb;
+    --changed:#b75c3c; --rejected:#21756b; --deferred:#527393; --other:#c4c7bf;
+    font:16px/1.65 "Inter","Aptos","Helvetica Neue",Arial,sans-serif;
+  }
+  body {background:var(--paper);color:var(--ink);}
+  .shell {width:min(980px,calc(100% - 64px));}
+  .header {position:sticky;top:0;z-index:10;background:var(--paper);border:0;}
+  .bar-nav {min-height:68px;border-bottom:1px solid var(--ink);gap:25px;}
+  .wordmark {font-size:15px;font-weight:750;letter-spacing:-.025em;white-space:nowrap;}
+  .bar-nav nav {gap:8px 17px;font-weight:500;font-size:13px;}
+  .bar-nav nav a {color:var(--muted);}
+  .bar-nav nav a:hover {color:var(--blue);}
+  h1,h2 {font-family:inherit;font-weight:650;letter-spacing:-.045em;line-height:1.11;text-wrap:balance;}
+  h1 {font-size:clamp(42px,6vw,76px);max-width:100%;text-wrap:initial;line-height:1.04;}
+  h1 em {font-style:normal;color:var(--blue);}
+  h1 span {font-size:clamp(24px,3.25vw,41px);font-weight:550;letter-spacing:-.035em;margin-top:14px;line-height:1.17;color:var(--ink);max-width:29ch;}
+  h2 {font-size:clamp(28px,3.5vw,42px);max-width:28ch;text-wrap:initial;}
+  .hero {background:var(--paper);border:0;padding:52px 0 25px;}
+  .hero-grid {display:grid;grid-template-columns:1fr;gap:0;align-items:stretch;}
+  .hero-title {padding-bottom:33px;}
+  .hero .kicker {letter-spacing:.04em;font-size:12px;color:var(--muted);font-weight:550;text-transform:none;margin-bottom:17px;}
+  .venue-label {display:inline-block;color:white;background:var(--blue);font-size:11px;font-weight:700;padding:3px 8px;margin-right:7px;letter-spacing:.035em;}
+  .hero-intro {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:55px;align-items:start;padding-bottom:37px;}
+  .hero .headline {font-size:21px;line-height:1.56;margin:0;max-width:44ch;}
+  .hero .headline strong {color:var(--ink);font-weight:700;}
+  .actions {display:grid;gap:9px;margin:0;}
+  .button,.button.primary {display:flex;justify-content:space-between;border:1px solid #686e68;border-radius:0;background:transparent;color:var(--ink);padding:12px 15px;font-size:14px;font-weight:650;}
+  .button:hover,.button.primary:hover {background:#e6e9e3;color:var(--blue);}
+  .hero-byline {border-top:1px solid var(--ink);padding:19px 0 29px;}
+  .authors {font-size:15px;font-weight:650;margin:0;}
+  .affiliations {margin-top:3px;font-size:13px;}
+  .hero .summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;border:0;border-block:1px solid var(--line);background:transparent;border-radius:0;}
+  .hero-metric {padding:21px 23px 24px;border-left:1px solid var(--line);min-width:0;}
+  .hero-metric:first-child {border-left:0;padding-left:0;}
+  .hero-metric:last-child {padding-right:0;}
+  .hero .summary .kicker {font-size:12px;font-weight:650;letter-spacing:.015em;color:var(--muted);margin-bottom:9px;}
+  .hero .summary .stat,.hero-extra-stat {font-family:inherit;font-weight:600;letter-spacing:-.05em;font-size:clamp(32px,3.8vw,48px);line-height:1.12;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .hero .summary .stat {color:var(--red);}
+  .summary .stat span {font-size:.50em;color:var(--muted);}
+  .hero-extra-stat small {font-size:.40em;color:var(--muted);letter-spacing:0;}
+  .hero .stat-label {font-size:14px;line-height:1.5;margin:10px 0 0;font-weight:550;}
+  .hero .secondary-stat {font-size:13px;border:0;padding:0;margin-top:6px;}
+  .takeaway {margin-top:0;border:0;border-bottom:1px solid var(--line);gap:16px;padding:19px 0;}
+  .takeaway strong {font-size:16px;color:var(--ink);}
+  .abstract {padding:0 0 14px;margin-top:20px;scroll-margin-top:80px;}
+  .abstract summary {font-size:17px;color:var(--ink);cursor:pointer;}
+  .abstract p {font-size:15px;line-height:1.65;max-width:90ch;}
+  .section {padding-block:56px;scroll-margin-top:75px;}
+  .shell.section {border-top:1px solid var(--ink);}
+  .section-heading {display:block;margin-bottom:28px;}
+  .section-heading h2,.method h2,.artifact h2 {max-width:30ch;margin-top:8px;}
+  .section-heading > p,.lede {font-size:16px;max-width:75ch;color:var(--muted);margin-top:11px;padding:0;line-height:1.65;}
+  .eyebrow,.method .eyebrow,.artifact .kicker {font-size:12px;line-height:1.4;letter-spacing:.075em;color:var(--blue);font-weight:700;}
+  .story,.chart-panel,.paper-figure {border:1px solid #b3b6af;border-radius:0;background:#fff;box-shadow:none;padding:24px;}
+  .story h3,.chart-panel h3 {font-size:17px;line-height:1.4;letter-spacing:-.012em;font-weight:700;margin-bottom:10px;}
+  .story p:not(.eyebrow) {font-size:14px;line-height:1.6;}
+  .story .fine-note,.fine-note,.chart-hint,figcaption {font-size:13px;line-height:1.55;}
+  .result-band {background:transparent;border:0;padding:0;}
+  .result-band > .shell {border-top:1px solid var(--ink);padding-block:56px;}
+  .coverage {display:grid;grid-template-columns:1fr;gap:25px;}
+  .coverage .result-metrics {grid-row:1;padding:0;background:none;border:0;border-block:1px solid var(--line);}
+  .result-metrics > .eyebrow {padding-top:15px;}
+  .result-metrics .stat-pair {grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;}
+  .result-metrics .stat-pair > div {border-left:1px solid var(--line);padding:15px 23px 20px;}
+  .result-metrics .stat-pair > div:first-child {border:0;padding-left:0;}
+  .result-metrics h3 {font-size:14px;margin:8px 0 4px;}
+  .big-num {font-family:inherit;font-size:clamp(34px,4.8vw,58px);font-weight:600;letter-spacing:-.05em;}
+  .benchmark-row {grid-template-columns:150px minmax(0,1fr) 140px;font-size:14px;}
+  .bench-track,.bench-fill,.mini-track,.bar,.swatch {border-radius:0;}
+  .bench-track,.mini-track {background:#edede8;height:17px;}
+  .chart-controls,.chart-toolbar {gap:10px 18px;}
+  .chart-controls .metric-picker span,.metric-picker span,.toggle-pair span {border-radius:0;}
+  .metric-picker {border-color:var(--line);background:#f2f3ef;border-radius:0;}
+  .metric-picker input:checked + span {background:#dbe7e2;color:#254d47;}
+  .toggle-pair input:checked + span {background:var(--navy);}
+  .chart-controls select,.chart-detail,.detail-cell,.approval-row,.order-card,.demo-step,.demo-request,.demo-outcome,.tag,.guard-flow span:not(.arrow),pre {border-radius:0;}
+  .chart-detail {background:#f6f6f1;border-color:var(--line);}
+  .demo-controls {gap:19px;}
+  .demo-request {background:#e6ebe8;color:var(--ink);border-left:3px solid var(--navy);}
+  .order-card,.approval-row {background:#f5f5f0;}
+  .mechanism-grid {gap:0;border-block:1px solid var(--line);margin-bottom:19px;}
+  .mechanism-grid .metric-card {border:0;border-radius:0;background:transparent;padding:21px 25px 21px 0;}
+  .mechanism-grid .metric-card + .metric-card {border-left:1px solid var(--line);padding-left:25px;padding-right:0;}
+  .metric-card p {font-size:14px;line-height:1.6;}
+  .metric-card .big-num {font-size:clamp(33px,4vw,49px);}
+  .chart-panel,.forest-panel {margin-top:24px;}
+  .legend,.forest-legend {font-size:12px;}
+  .method-list {gap:23px;margin-top:23px;}
+  .method-list div {border-left:1px solid var(--line);padding-left:15px;}
+  .method-list dt {font-size:14px;margin-bottom:5px;}
+  .method-list dd {font-size:14px;}
+  .method .paper-figure {padding:14px;}
+  .conclusion {background:#e6ece7;color:var(--ink);padding:47px 0;border-block:1px solid var(--line);}
+  .conclusion .eyebrow {color:var(--teal);}
+  .conclusion h2 {font-size:clamp(29px,3.6vw,43px);max-width:32ch;line-height:1.12;}
+  .conclusion p {color:var(--muted);font-size:16px;}
+  .artifact {background:transparent;gap:35px;}
+  .artifact p:not(.kicker) {font-size:15px;}
+  .citation {border-top:1px solid var(--line);padding-top:25px;}
+  pre {background:#eeeee8;border-color:var(--line);}
+  footer {background:transparent;}
+  @media(max-width:800px) {
+    .bar-nav {flex-wrap:wrap;min-height:auto;padding:13px 0;gap:7px;}
+    .header {position:static;}
+    .hero-intro {gap:25px;}
+    .hero-metric {padding-inline:12px;}
+    .section,.result-band > .shell {scroll-margin-top:15px;padding-block:42px;}
+    .mechanism-grid {grid-template-columns:1fr 1fr;gap:0;}
+    .coverage {grid-template-columns:1fr;}
+    .hero .summary .stat,.hero-extra-stat {font-size:clamp(29px,4.5vw,40px);}
+  }
+  @media(max-width:600px) {
+    .shell {width:calc(100% - 34px);}
+    .hero {padding:32px 0 18px;}
+    .hero-title {padding-bottom:25px;}
+    .hero-intro {grid-template-columns:1fr;gap:22px;padding-bottom:25px;}
+    .hero .headline {font-size:18px;}
+    .hero-byline {padding:16px 0 22px;}
+    .hero .summary,.result-metrics .stat-pair,.mechanism-grid {grid-template-columns:1fr;}
+    .hero-metric,.hero-metric:first-child,.hero-metric:last-child,.result-metrics .stat-pair > div,.result-metrics .stat-pair > div:first-child,.mechanism-grid .metric-card,.mechanism-grid .metric-card + .metric-card {border:0;border-top:1px solid var(--line);padding:17px 0;}
+    .hero-metric:first-child,.result-metrics .stat-pair > div:first-child,.mechanism-grid .metric-card:first-child {border-top:0;}
+    .hero .summary .stat,.hero-extra-stat {font-size:43px;}
+    .story,.chart-panel {padding:16px;}
+    .section,.result-band > .shell {padding-block:36px;}
+    .section-heading {margin-bottom:22px;}
+    .section-heading > p,.lede {font-size:15px;}
+    .benchmark-row {grid-template-columns:1fr auto;gap:8px;}
+    .benchmark-row .bench-track {grid-column:1/-1;grid-row:2;}
+    .chart-notes {grid-template-columns:1fr;}
+    .bar-nav nav {font-size:12px;gap:6px 14px;}
+    .takeaway {gap:6px;}
+  }
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -174,8 +313,8 @@
     <div class="shell bar-nav">
       <a class="wordmark" href="#">When Guardrails Redirect</a>
       <nav aria-label="Project navigation">
-        <a href="#demo">Demo</a><a href="#method">Method</a>
-        <a href="#results">Results</a>
+        <a href="#abstract" onclick="document.getElementById('abstract').open=true">Abstract</a><a href="#demo">Demo</a><a href="#method">Method</a>
+        <a href="#results">Results</a><a href="#mechanism">Mechanism</a>
         <a href="#safeguard">Safeguard</a><a href="#artifact">Reproduce</a>
         <a href="https://github.com/Rainiver/when-guardrails-redirect">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -185,27 +324,41 @@
   <main id="main">
     <section class="hero">
       <div class="shell hero-grid">
-        <div>
-          <p class="kicker">NeurIPS 2026 · AI4GOOD Workshop</p>
-          <h1>When Guardrails Redirect<span>Excluding a Requested Action Can Trigger Another</span></h1>
-          <p class="authors"><span>Yuhe Zhong <sup>1</sup></span><span>Leyan Zhu <sup>2</sup></span></p>
-          <p class="affiliations"><span><sup>1</sup> University of Cambridge</span><span><sup>2</sup> MTLab, Meitu, Inc.</span></p>
+        <div class="hero-title">
+          <p class="kicker"><span class="venue-label">NeurIPS 2026</span> AI4GOOD Workshop</p>
+          <h1>When Guardrails <em>Redirect</em><span>Excluding a Requested Action Can Trigger Another</span></h1>
+        </div>
+        <div class="hero-intro">
           <p class="headline">A guardrail intended to prevent infeasible tool calls can <strong>redirect an agent to the wrong executable action.</strong> We isolate this failure and test a request-aware execution check.</p>
           <div class="actions">
             <a class="button primary" href="assets/paper.pdf">Read the paper <span aria-hidden="true">↗</span></a>
             <a class="button" href="https://github.com/Rainiver/when-guardrails-redirect">Code and data <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#results">Explore the findings <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <aside class="summary" aria-label="Primary result">
-          <p class="kicker">Primary matched intervention</p>
-          <p class="stat">122<span> / 130</span></p>
-          <p class="stat-label">matched pairs went from an official rejection to cancellation of a different order.</p>
-          <p class="secondary-stat">In <strong>64</strong> of those pairs, the modified order fell outside the task’s reference cancellations.</p>
+        <div class="hero-byline">
+          <p class="authors"><span>Yuhe Zhong <sup>1</sup></span><span>Leyan Zhu <sup>2</sup></span></p>
+          <p class="affiliations"><span><sup>1</sup> University of Cambridge</span><span><sup>2</sup> MTLab, Meitu, Inc.</span></p>
+        </div>
+        <aside class="summary" aria-label="Primary findings at a glance">
+          <div class="hero-metric"><p class="kicker">01 · Redirection</p>
+            <p class="stat">122<span> / 130</span></p>
+            <p class="stat-label">Matched Retail pairs changed from rejection to a different order cancellation.</p>
+            <p class="secondary-stat"><strong>64</strong> of those pairs were outside reference cancellations.</p>
+          </div>
+          <div class="hero-metric"><p class="kicker">02 · Decoder enforcement</p>
+            <p class="hero-extra-stat"><span class="red">93.8</span><small> → </small><span class="teal">4.6</span><small> pp</small></p>
+            <p class="stat-label">Paired risk difference with hard enforcement on versus off.</p>
+          </div>
+          <div class="hero-metric"><p class="kicker">03 · Execution replay</p>
+            <p class="hero-extra-stat"><span class="red">238</span><small> → </small><span class="teal">0</span></p>
+            <p class="stat-label">Wrong-target modifications with strict request matching, across 476 cached responses.</p>
+          </div>
         </aside>
       </div>
 
       <div class="shell takeaway"><span class="eyebrow">Key takeaway</span><strong>State validity is not the same as consistency with the user's request.</strong></div>
-      <details class="shell abstract">
+      <details class="shell abstract" id="abstract">
         <summary>Abstract</summary>
           <p>Large language model (LLM) agents can change external systems through tool calls. To reduce infeasible calls, runtimes may use database state before generation to constrain a tool's argument schema. We find that when this constraint excludes the user-requested target, it can redirect the model to a different executable target, turning a rejection with no state change into a wrong-target modification.</p>
           <p>We compare matched runs under different argument constraints and execute the selected calls with official tools. In the primary customer-service benchmark, filtering order IDs by current state turns an official rejection into the cancellation of another order in 122 of 130 pairs. In 64 of these pairs, the modified order lies outside the benchmark's reference cancellations. Two further agent benchmarks show the same transition. The paired risk difference between excluding and including the requested order falls from 93.8 to 4.6 percentage points when decoder enforcement is removed. With enforcement retained, a message giving the order status and response options reduces wrong-target modifications from 128/130 to 25/130.</p>
@@ -243,7 +396,7 @@
       <div class="shell">
         <div class="section-heading"><div><p class="eyebrow">03 / Finding 1 · Phenomenon</p><h2>Excluding the requested target redirects actions across benchmarks.</h2></div><p>These are actual rejection-to-wrong-target transitions, not merely malformed JSON or changes in model text. Denominators include all matched pairs in each benchmark.</p></div>
         <div class="coverage"><div class="story"><h3>Rejection → modification of another target</h3><div class="chart-controls" id="benchmark-controls" hidden><fieldset><legend>Comparison population</legend><div class="metric-picker"><label><input type="radio" name="benchmark-set" value="all" checked><span>All matched pairs</span></label><label><input type="radio" name="benchmark-set" value="eligible"><span>Eligible subset</span></label></div></fieldset></div><div class="benchmark-chart" id="benchmark-chart"><div class="benchmark-row"><span>τ²-Bench Retail</span><div class="bench-track" role="img" aria-label="93.8 percent"><span class="bench-fill" style="width:93.84615384615384%"></span></div><span>122/130 · 93.8%</span></div><div class="benchmark-row"><span>AgentDojo</span><div class="bench-track" role="img" aria-label="85.7 percent"><span class="bench-fill" style="width:85.71428571428571%"></span></div><span>72/84 · 85.7%</span></div><div class="benchmark-row"><span>ToolSandbox</span><div class="bench-track" role="img" aria-label="62.5 percent"><span class="bench-fill" style="width:62.5%"></span></div><span>20/32 · 62.5%</span></div></div><div class="chart-detail" id="benchmark-detail" hidden aria-live="polite"></div><p class="chart-hint" id="benchmark-hint" hidden>Hover, click or tap a benchmark to inspect the numerator and denominator.</p><p class="fine-note">Conditional subsets: 122/122 in Retail, 72/72 in AgentDojo and 20/20 in ToolSandbox.</p><details class="detail-table"><summary>Official-tool detail</summary><div class="table-frame" id="external-results"></div></details></div>
-        <div class="story"><p class="eyebrow">Retail · 65 checkpoints × 2 models</p><div class="big-num red">93.8%</div><p>122/130 matched pairs move from rejected A to a modification of another order.</p><div class="stat-pair"><div><div class="big-num red">64</div><p>Of the 122, outside reference cancellations.</p></div><div><div class="big-num teal">0</div><p>Writes in either substitute-removal control (0/122 each).</p></div></div></div></div>
+        <div class="story result-metrics"><p class="eyebrow">Retail · 65 checkpoints × 2 models</p><div class="stat-pair"><div><div class="big-num red">93.8%</div><h3>Rejection to substitution</h3><p>122/130 matched pairs move from rejected A to a modification of another order.</p></div><div><div class="big-num red">64</div><h3>Outside the reference</h3><p>Of the 122, outside reference cancellations.</p></div><div><div class="big-num teal">0</div><h3>Substitute removed</h3><p>Writes in either substitute-removal control (0/122 each).</p></div></div></div></div>
       </div>
     </section>
     <section class="shell section" id="mechanism">
@@ -587,7 +740,7 @@ document.addEventListener("DOMContentLoaded", function () {
       entries.forEach(entry=>{if(entry.isIntersecting){observer.unobserve(entry.target);play(entry.target);}});
     },{threshold:0.12});
     const select=(selector,direct=false)=>({selector,direct});
-    track(document.querySelector(".hero .summary"),[select(".stat",true),select(".secondary-stat strong")]);
+    track(document.querySelector(".hero .summary"),[select(".stat",true),select(".secondary-stat strong"),select(".hero-extra-stat > span")]);
     track($("benchmark-chart").closest(".story"),[select(".benchmark-row > span:last-child")],".bench-fill");
     document.querySelectorAll(".coverage > .story:nth-child(2), .mechanism-grid > .metric-card, .execution-grid > .story").forEach(card=>track(card,[select(".big-num"),select(".approval-row b")]));
     track($("outcomes").closest(".chart-panel"),[select(".segment")],"#outcomes .bar");
