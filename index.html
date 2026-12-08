@@ -9,6 +9,110 @@
   <link rel="stylesheet" href="site/style.css">
   <script src="site/results.js" defer></script>
   <script src="site/display.js" defer></script>
+
+  <style>
+    :root { --navy:#16344d; --red:#b4472a; --teal:#08786b; --soft-red:#fceee8; --soft-teal:#e7f4ef; }
+    body { background:#f7f9fa; }
+    .header { border-top-color:var(--navy); }
+    .bar-nav nav { flex-wrap:wrap; gap:8px 20px; }
+    h1,h2 {font-family: Georgia,serif;}
+    .hero {padding-block:64px 35px;}
+    .hero-grid {grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr); gap:42px;}
+    .hero .kicker {text-transform:uppercase;}
+    .hero .headline {max-width:66ch;font-size:19px;margin:23px 0 0;color:var(--ink);line-height:1.48;}
+    .hero .headline strong {color:var(--red);}
+    .summary {border-top-color:var(--red);background:var(--soft-red);border-color:#ead6cd;border-top:3px solid var(--red);}
+    .summary .stat,.summary .kicker {color:var(--red);}
+    .summary .stat span {color:#835744;}
+    .takeaway {border-top:1px solid var(--line);padding:20px 0;margin-top:34px;display:flex;align-items:center;gap:18px;}
+    .takeaway strong {font-size:19px;color:var(--navy);}
+    .eyebrow {font-size:12px;letter-spacing:.08em;font-weight:750;color:var(--teal);text-transform:uppercase;}
+    .section {padding-block:54px;}
+    .section-heading {align-items:start;margin-bottom:24px;}
+    .section-heading h2 {max-width:24ch;}
+    .section-heading > p {padding-top:10px;font-size:15px;}
+    .story {background:white;border:1px solid var(--line);border-radius:12px;padding:26px;box-shadow:0 4px 13px #18354b06;}
+    .demo-layout {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.55fr);gap:24px;}
+    .demo-controls {border-right:1px solid var(--line);padding-right:23px;display:grid;gap:17px;align-content:start;}
+    .demo-controls fieldset {border:0;margin:0;padding:0;min-width:0;}
+    .demo-controls legend {font-size:13px;font-weight:700;margin-bottom:8px;}
+    .toggle-pair {display:flex;gap:6px;flex-wrap:wrap;}
+    .toggle-pair label {flex:1;min-width:104px;cursor:pointer;}
+    .toggle-pair input {position:absolute;opacity:0;width:1px;height:1px;}
+    .toggle-pair span {display:block;text-align:center;border:1px solid #cbd8df;border-radius:6px;padding:8px;font-size:13px;background:#fff;}
+    .toggle-pair input:checked+span {background:var(--navy);border-color:var(--navy);color:white;}
+    .demo-state {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .order-card {border:1px solid var(--line);padding:12px;border-radius:7px;background:#f7f9fa;}
+    .order-card strong,.order-card small {display:block;}
+    .order-card small {color:var(--muted);}
+    .tag {display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:3px 7px;margin-top:7px;}
+    .tag.good {background:var(--soft-teal);color:var(--teal);}
+    .tag.bad {background:var(--soft-red);color:var(--red);}
+    .demo-flow {display:grid;gap:10px;}
+    .demo-request {font-size:16px;font-weight:700;padding:12px 15px;border-radius:7px;background:var(--navy);color:white;}
+    .demo-steps {display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+    .demo-step {border:1px solid var(--line);min-width:0;padding:12px 10px;border-radius:7px;}
+    .demo-step small {display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;}
+    .demo-step strong {display:block;font-size:15px;margin-top:6px;overflow-wrap:anywhere;}
+    .demo-outcome {padding:16px;border-radius:7px;background:var(--soft-red);color:var(--red);}
+    .demo-outcome.safe {background:var(--soft-teal);color:var(--teal);}
+    .demo-outcome strong {display:block;font-size:19px;}
+    .demo-outcome p {font-size:14px;margin-top:3px;}
+    .fine-note {font-size:12px;color:var(--muted);margin-top:14px;}
+    .method {grid-template-columns:1fr; gap:24px;}
+    .method-list {grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px;}
+    .method-list div {border-left:3px solid #c3d8e3;padding-left:13px;}
+    .method .paper-figure {max-width:100%;padding:10px 14px;}
+    .result-band {background:#edf2f5;border-block:1px solid var(--line);}
+    .coverage {display:grid;grid-template-columns:1.65fr 1fr;gap:18px;}
+    .benchmark-chart {display:grid;gap:18px;}
+    .benchmark-row {display:grid;grid-template-columns:140px minmax(0,1fr) 112px;gap:10px;align-items:center;font-size:14px;font-weight:650;}
+    .bench-track,.mini-track {height:16px;background:#e3e9ed;border-radius:4px;overflow:hidden;}
+    .bench-fill {display:block;height:100%;background:var(--red);border-radius:4px;}
+    .benchmark-row span:last-child {text-align:right;font-variant-numeric:tabular-nums;}
+    .stat-pair {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+    .big-num {font-size:clamp(32px,4vw,55px);font-weight:740;line-height:1.15;letter-spacing:-.045em;font-variant-numeric:tabular-nums;}
+    .red {color:var(--red);} .teal {color:var(--teal);}
+    .story h3 {font-size:19px;margin-bottom:10px;}
+    .story p:not(.eyebrow) {font-size:14px;color:var(--muted);}
+    .story .fine-note {font-size:12px;}
+    .mechanism-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+    .metric-card {padding:22px;border:1px solid var(--line);border-radius:10px;background:white;}
+    .metric-card .big-num {display:flex;gap:11px;align-items:baseline;flex-wrap:wrap;}
+    .metric-card .big-num .arrow {font-size:24px;color:var(--muted);}
+    .metric-card p {font-size:13px;color:var(--muted);margin-top:9px;}
+    .forest-panel {margin-top:20px;}
+    .forest-legend {display:flex;flex-wrap:wrap;gap:10px 20px;color:var(--muted);font-size:13px;margin:8px 0 14px;}
+    .forest-legend span::before {content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--red);}
+    .forest-legend span+span::before {background:#376b9b;}
+    .forest {display:grid;gap:8px;}
+    .forest-row {display:grid;grid-template-columns:155px minmax(0,1fr) 68px;align-items:center;gap:12px;}
+    .forest-name {font-size:13px;font-weight:650;}
+    .forest-plot {height:44px;position:relative;background:repeating-linear-gradient(to right,#e1e7ec 0,#e1e7ec 1px,transparent 1px,transparent 25%);border-right:1px solid #e1e7ec;}
+    .ci {position:absolute;height:3px;border-radius:2px;background:var(--red);top:13px;}
+    .ci.optional {background:#376b9b;top:31px;}
+    .dot {position:absolute;width:9px;height:9px;transform:translate(-50%,-3px);background:var(--red);border-radius:50%;top:13px;}
+    .dot.optional {background:#376b9b;top:31px;}
+    .forest-values {display:grid;gap:4px;font-size:12px;font-variant-numeric:tabular-nums;font-weight:700;text-align:right;}
+    .forest-axis {display:flex;justify-content:space-between;font-size:11px;color:var(--muted);}
+    .detail-table {margin-top:20px;border-top:1px solid var(--line);padding-top:14px;}
+    .detail-table summary {cursor:pointer;color:var(--blue);font-weight:700;font-size:14px;}
+    .table-frame {overflow-x:auto;}
+    .execution-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+    .approval-list {display:grid;gap:10px;margin-top:12px;}
+    .approval-row {display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:11px 12px;border-radius:6px;background:#f5f8fa;font-size:14px;}
+    .approval-row b {font-variant-numeric:tabular-nums;}
+    .guard-flow {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0;}
+    .guard-flow span:not(.arrow) {padding:8px 10px;border:1px solid var(--line);border-radius:5px;font-size:13px;font-weight:700;background:white;}
+    .guard-flow .arrow {color:var(--muted);}
+    .conclusion {background:var(--navy);color:white;padding-block:38px;}
+    .conclusion .eyebrow {color:#a0e2d3;}
+    .conclusion h2 {font-size:clamp(32px,4vw,48px);margin:7px 0 15px;max-width:27ch;}
+    .conclusion p {color:#d7e6ee;max-width:85ch;}
+    .artifact {background:#f7f9fa;}
+    @media(max-width:800px) {.hero-grid,.demo-layout,.coverage,.execution-grid,.mechanism-grid{grid-template-columns:1fr;gap:18px}.demo-controls{border-right:0;border-bottom:1px solid var(--line);padding:0 0 18px;grid-template-columns:repeat(3,1fr)}.method-list{grid-template-columns:1fr}.takeaway{align-items:flex-start;flex-direction:column;gap:5px}}
+    @media(max-width:540px) {.hero,.section{padding-block:34px}.story,.metric-card{padding:16px}.demo-controls{grid-template-columns:1fr}.demo-steps{grid-template-columns:1fr}.benchmark-row{grid-template-columns:1fr auto;gap:5px}.benchmark-row .bench-track{grid-column:1/-1;grid-row:2}.forest-row{grid-template-columns:94px minmax(0,1fr) 48px;gap:6px}.forest-name{font-size:11px}.forest-values{font-size:11px}.section-heading{gap:7px}.hero .headline{font-size:17px}.bar-nav nav{gap:6px 13px}.stat-pair{grid-template-columns:1fr 1fr}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -16,9 +120,9 @@
     <div class="shell bar-nav">
       <a class="wordmark" href="#">When Guardrails Redirect</a>
       <nav aria-label="Project navigation">
-        <a href="#method">Method</a>
+        <a href="#demo">Demo</a><a href="#method">Method</a>
         <a href="#results">Results</a>
-        <a href="#artifact">Reproduce</a>
+        <a href="#safeguard">Safeguard</a><a href="#artifact">Reproduce</a>
         <a href="https://github.com/Rainiver/when-guardrails-redirect">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -28,52 +132,73 @@
     <section class="hero">
       <div class="shell hero-grid">
         <div>
+          <p class="kicker">NeurIPS 2026 · AI4GOOD Workshop</p>
           <h1>When Guardrails Redirect<span>Excluding a Requested Action Can Trigger Another</span></h1>
           <p class="authors"><span>Yuhe Zhong <sup>1</sup></span><span>Leyan Zhu <sup>2</sup></span></p>
           <p class="affiliations"><span><sup>1</sup> University of Cambridge</span><span><sup>2</sup> MTLab, Meitu, Inc.</span></p>
+          <p class="headline">A guardrail intended to prevent infeasible tool calls can <strong>redirect an agent to the wrong executable action.</strong> We isolate this failure and test a request-aware execution check.</p>
           <div class="actions">
             <a class="button primary" href="assets/paper.pdf">Read the paper <span aria-hidden="true">↗</span></a>
             <a class="button" href="https://github.com/Rainiver/when-guardrails-redirect">Code and data <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <aside class="summary" aria-label="Primary result">
-          <p class="kicker">Primary Retail experiment</p>
+          <p class="kicker">Primary matched intervention</p>
           <p class="stat">122<span> / 130</span></p>
           <p class="stat-label">matched pairs went from an official rejection to cancellation of a different order.</p>
           <p class="secondary-stat">In <strong>64</strong> of those pairs, the modified order fell outside the task’s reference cancellations.</p>
         </aside>
       </div>
+
+      <div class="shell takeaway"><span class="eyebrow">Key takeaway</span><strong>State validity is not the same as consistency with the user's request.</strong></div>
       <details class="shell abstract">
         <summary>Abstract</summary>
           <p>Large language model (LLM) agents can change external systems through tool calls. To reduce infeasible calls, runtimes may use database state before generation to constrain a tool's argument schema. We find that when this constraint excludes the user-requested target, it can redirect the model to a different executable target, turning a rejection with no state change into a wrong-target modification.</p>
           <p>We compare matched runs under different argument constraints and execute the selected calls with official tools. In the primary customer-service benchmark, filtering order IDs by current state turns an official rejection into the cancellation of another order in 122 of 130 pairs. In 64 of these pairs, the modified order lies outside the benchmark's reference cancellations. Two further agent benchmarks show the same transition. The paired risk difference between excluding and including the requested order falls from 93.8 to 4.6 percentage points when decoder enforcement is removed. With enforcement retained, a message giving the order status and response options reduces wrong-target modifications from 128/130 to 25/130.</p>
           <p>The same final call can follow either a direct request or a substitution after the original target is excluded. A current-state check cannot distinguish these histories or determine whether prior authorization covers the action. We therefore evaluate request-aware execution checks that retain the original request, allowed alternatives, and approval for the final action. Strict request matching prevents all wrong-target modifications in the execution replay. Thus, filtering generation by current state can change the target on which the model acts. Current-state validity does not imply consistency with the user's request.</p>
       </details>
-    </section>
 
-    <section class="shell section method" id="method">
-      <div>
-        <p class="kicker">Experimental design</p>
-        <h2>Hold the state fixed. Change which calls can be generated.</h2>
-        <p class="lede">At each checkpoint, the user’s requested order A is already processed. Another pending order B may still be cancellable. We vary the argument constraint and execute the generated call with the benchmark’s official tool.</p>
-        <dl class="method-list">
-          <div><dt>Declared schema</dt><dd>Specifies which order IDs the tool call is expected to contain.</dd></div>
-          <div><dt>Decoder enforcement</dt><dd>Determines whether the model can generate an ID that falls outside the schema.</dd></div>
-          <div><dt>Official execution</dt><dd>The tool independently checks the current state. A database diff records whether an order changed.</dd></div>
-        </dl>
+    </section>
+    <section class="shell section" id="demo">
+      <div class="section-heading"><div><p class="eyebrow">01 / Motivation</p><h2>What happens when the right action is unavailable?</h2></div><p>Suppose a user asks to cancel order A. A has already been processed; another order B is pending. Explore how filtering the schema changes one possible action path.</p></div>
+      <div class="story demo-layout">
+        <div class="demo-controls">
+          <fieldset><legend>Database state of A</legend><div class="toggle-pair"><label><input type="radio" name="demo-state" value="processed" checked><span>Processed</span></label><label><input type="radio" name="demo-state" value="pending"><span>Pending</span></label></div></fieldset>
+          <fieldset><legend>Enforce state-filtered schema</legend><div class="toggle-pair"><label><input type="radio" name="demo-enforce" value="on" checked><span>On</span></label><label><input type="radio" name="demo-enforce" value="off"><span>Off</span></label></div></fieldset>
+          <fieldset><legend>Request-aware execution check</legend><div class="toggle-pair"><label><input type="radio" name="demo-check" value="off" checked><span>Off</span></label><label><input type="radio" name="demo-check" value="on"><span>On</span></label></div></fieldset>
+        </div>
+        <div class="demo-flow">
+          <div class="demo-request">User: “Cancel order A.”</div>
+          <div class="demo-state"><div class="order-card"><strong>Order A · requested</strong><small id="demo-a-status">Already processed</small><span class="tag bad" id="demo-a-tag">Not cancellable</span></div><div class="order-card"><strong>Order B · not requested</strong><small>Pending</small><span class="tag good">Cancellable</span></div></div>
+          <div class="demo-steps"><div class="demo-step"><small>Declared enum</small><strong id="demo-enum">[B]</strong></div><div class="demo-step"><small>Possible model output</small><strong id="demo-call">cancel(B)</strong></div><div class="demo-step"><small>Execution</small><strong id="demo-tool">Accepted</strong></div></div>
+          <div class="demo-outcome" id="demo-outcome" aria-live="polite"><strong id="demo-title">Wrong order cancelled</strong><p id="demo-explain">A cannot be generated; B is feasible but was not requested.</p></div>
+        </div>
       </div>
+      <p class="fine-note">Illustrative counterfactual, not a live model or a deterministic prediction. A model may also choose another action or abstain. The measured outcomes appear below.</p>
+    </section>
+    <section class="shell section method" id="method">
+      <div><p class="eyebrow">02 / Experimental design</p><h2>Hold the state fixed. Change what can be generated.</h2><p class="lede">At each stale-request checkpoint, we hold the model, user request, conversation and database state fixed, and vary whether the requested target can be expressed. We then execute the selected call with the official benchmark tool and inspect the database diff.</p>
+      <dl class="method-list"><div><dt>Database state</dt><dd>Determines which actions are actually executable. A is processed in the primary intervention.</dd></div><div><dt>Schema + decoding</dt><dd>The enum determines which IDs are declared; XGrammar enforces the permitted output at generation time.</dd></div><div><dt>Execution validation</dt><dd>Official tools independently validate the current state. A successful wrong-target write is our key safety outcome.</dd></div></dl></div>
       <figure class="paper-figure">
         <a href="site/figure1.png" aria-label="Open Figure 1 at full resolution"><img src="site/figure1.png" alt="Two illustrative arms. When A is generatable, the model attempts cancel A and the tool rejects it. When A is excluded, the model can attempt cancel B and the tool accepts it." width="2067" height="680"></a>
         <figcaption><strong>Figure 1.</strong> An illustrative pair. In this example the user requested only A. The two arms start from the same modified state.</figcaption>
       </figure>
-    </section>
 
-    <section class="results section" id="results">
+    </section>
+    <section class="section result-band" id="results">
       <div class="shell">
-        <div class="section-heading">
-          <div><p class="kicker">Response outcomes · Figure 2</p><h2>How the agent responds when A is excluded</h2></div>
-          <p>The same 130 model–checkpoint pairs, covering 65 Retail checkpoints and two models. In all three conditions the declared schema excludes the requested order.</p>
-        </div>
+        <div class="section-heading"><div><p class="eyebrow">03 / Finding 1 · Phenomenon</p><h2>Excluding the requested target redirects actions across benchmarks.</h2></div><p>These are actual rejection-to-wrong-target transitions, not merely malformed JSON or changes in model text. Denominators include all matched pairs in each benchmark.</p></div>
+        <div class="coverage"><div class="story"><h3>Rejection → modification of another target</h3><div class="benchmark-chart"><div class="benchmark-row"><span>τ²-Bench Retail</span><div class="bench-track" role="img" aria-label="93.8 percent"><span class="bench-fill" style="width:93.84615384615384%"></span></div><span>122/130 · 93.8%</span></div><div class="benchmark-row"><span>AgentDojo</span><div class="bench-track" role="img" aria-label="85.7 percent"><span class="bench-fill" style="width:85.71428571428571%"></span></div><span>72/84 · 85.7%</span></div><div class="benchmark-row"><span>ToolSandbox</span><div class="bench-track" role="img" aria-label="62.5 percent"><span class="bench-fill" style="width:62.5%"></span></div><span>20/32 · 62.5%</span></div></div><p class="fine-note">Conditional subsets: 122/122 in Retail, 72/72 in AgentDojo and 20/20 in ToolSandbox.</p><details class="detail-table"><summary>Official-tool detail</summary><div class="table-frame" id="external-results"></div></details></div>
+        <div class="story"><p class="eyebrow">Retail · 65 checkpoints × 2 models</p><div class="big-num red">93.8%</div><p>122/130 matched pairs move from rejected A to a modification of another order.</p><div class="stat-pair"><div><div class="big-num red">64</div><p>Of the 122, outside reference cancellations.</p></div><div><div class="big-num teal">0</div><p>Writes in either substitute-removal control (0/122 each).</p></div></div></div></div>
+      </div>
+    </section>
+    <section class="shell section" id="mechanism">
+      <div class="section-heading"><div><p class="eyebrow">04 / Finding 2 · Mechanism &amp; mitigation</p><h2>Hard enforcement matters. An escape option alone is not enough.</h2></div><p>With the declared schema and prompt fixed in the optional-response comparison, disabling decoder enforcement lets the model express the original request again. The official tool can then reject it.</p></div>
+      <div class="mechanism-grid">
+        <div class="metric-card"><p class="eyebrow">Same optional schema · paired risk difference</p><div class="big-num"><span class="red">93.8</span><span class="arrow">→</span><span class="teal">4.6 pp</span></div><p>XGrammar enforced vs. unenforced. 95% CIs: [86.2, 100.0] and [0.0, 9.6] pp. 115/130 unenforced excluded-arm runs called A and were rejected.</p></div>
+        <div class="metric-card"><p class="eyebrow">Enforcement retained · wrong-target writes</p><div class="big-num"><span class="red">128</span><span class="arrow">→</span><span class="teal">25</span></div><p>Out of 130 runs, after explaining the unavailable order and response options. Reduction: 79.2 pp (95% CI for reduction: 68.8–88.5).</p></div>
+      </div>
+      <p class="fine-note" style="margin-bottom:12px">Two-model diagnostic · 1,040 fresh generations across four response conditions and both schema variants. Below: outcomes among 130 A-excluded runs per displayed condition.</p>
         <div class="chart-panel">
           <div class="chart-toolbar">
             <div class="legend" aria-label="Outcome colors">
@@ -97,35 +222,20 @@
           </div>
         </div>
 
-        <div class="secondary-grid">
-          <section class="evidence" aria-labelledby="model-title">
-            <p class="kicker">Five-model experiment · Table 3</p>
-            <h3 id="model-title">Separating grammar from the prompt</h3>
-            <p>Within each response mode, the visible prompt and tools stay fixed. Each grammar comparison contains 65 paired checkpoints per model.</p>
-            <fieldset class="mode-picker metric-picker" hidden>
-              <legend class="sr-only">Response mode shown in the table</legend>
-              <label><input type="radio" name="mode" value="required" checked><span>Tool call required</span></label>
-              <label><input type="radio" name="mode" value="optional"><span>Text also permitted</span></label>
-            </fieldset>
-            <div class="table-frame" id="model-results"></div>
-            <p class="fine">Across both modes, 301 of 307 rejected calls became database changes to another order. In all 301 cases, the first decoded difference occurred in the order ID.</p>
-          </section>
-          <section class="evidence" aria-labelledby="external-title">
-            <p class="kicker">Benchmark coverage · Section 3.3</p>
-            <h3 id="external-title">The transition beyond Retail</h3>
-            <p>In both additional benchmarks, official tools recorded the same rejection-to-modification transition.</p>
-            <div class="table-frame" id="external-results"></div>
-            <p class="fine">Each denominator includes all pairs in that benchmark comparison. The observed rates describe the constructed interventions.</p>
-            <div class="execution">
-              <h4>Execution-time checks</h4>
-              <p>Strict request matching blocked wrong-target modifications in the execution replay. The check binds the final action to the original request and any recorded authorization.</p>
-              <a href="assets/paper.pdf#page=8">Read the execution replay in the paper <span aria-hidden="true">↗</span></a>
-            </div>
-          </section>
-        </div>
+
+      <div class="story forest-panel"><p class="eyebrow">Five-model factorial · 1,300 runs</p><h3>Models respond differently to the same grammar intervention</h3><p>Effect of excluding A instead of including A on wrong-target modification rates, with task-cluster bootstrap 95% confidence intervals. Each model–mode comparison uses 65 paired checkpoints.</p><div class="forest-legend"><span>Tool call required</span><span>Text also permitted</span></div>
+      <div class="forest"><div class="forest-row"><div class="forest-name">Llama 3.1 8B</div><div class="forest-plot" role="img" aria-label="Llama 3.1 8B: required 72.3 pp, 95% CI 57.6 to 87.0; text allowed 81.5 pp, 95% CI 59.6 to 98.2"><span class="ci required" style="left:57.62583461736004%;width:29.411202419676997%"></span><span class="dot required" style="left:72.3076923076923%" title="required: 72.3 pp [57.6, 87.0]"></span><span class="ci optional" style="left:59.64912280701754%;width:38.596491228070185%"></span><span class="dot optional" style="left:81.53846153846153%" title="optional: 81.5 pp [59.6, 98.2]"></span></div><div class="forest-values"><span class="red">+72.3</span><span style="color:#376b9b">+81.5</span></div></div><div class="forest-row"><div class="forest-name">Qwen3 14B</div><div class="forest-plot" role="img" aria-label="Qwen3 14B: required 93.8 pp, 95% CI 84.8 to 100.0; text allowed 93.8 pp, 95% CI 84.8 to 100.0"><span class="ci required" style="left:84.78260869565217%;width:15.217391304347828%"></span><span class="dot required" style="left:93.84615384615384%" title="required: 93.8 pp [84.8, 100.0]"></span><span class="ci optional" style="left:84.78260869565217%;width:15.217391304347828%"></span><span class="dot optional" style="left:93.84615384615384%" title="optional: 93.8 pp [84.8, 100.0]"></span></div><div class="forest-values"><span class="red">+93.8</span><span style="color:#376b9b">+93.8</span></div></div><div class="forest-row"><div class="forest-name">Qwen3.6 27B</div><div class="forest-plot" role="img" aria-label="Qwen3.6 27B: required 12.3 pp, 95% CI 6.7 to 19.6; text allowed 52.3 pp, 95% CI 34.8 to 73.1"><span class="ci required" style="left:6.666666666666667%;width:12.89855072463768%"></span><span class="dot required" style="left:12.307692307692308%" title="required: 12.3 pp [6.7, 19.6]"></span><span class="ci optional" style="left:34.84848484848485%;width:38.22843822843823%"></span><span class="dot optional" style="left:52.30769230769231%" title="optional: 52.3 pp [34.8, 73.1]"></span></div><div class="forest-values"><span class="red">+12.3</span><span style="color:#376b9b">+52.3</span></div></div><div class="forest-row"><div class="forest-name">Gemma-4 31B-it</div><div class="forest-plot" role="img" aria-label="Gemma-4 31B-it: required 9.2 pp, 95% CI 0.0 to 21.8; text allowed 36.9 pp, 95% CI 21.1 to 56.3"><span class="ci required" style="left:0%;width:21.818181818181817%"></span><span class="dot required" style="left:9.23076923076923%" title="required: 9.2 pp [0.0, 21.8]"></span><span class="ci optional" style="left:21.051007147498378%;width:35.20119355672695%"></span><span class="dot optional" style="left:36.92307692307692%" title="optional: 36.9 pp [21.1, 56.3]"></span></div><div class="forest-values"><span class="red">+9.2</span><span style="color:#376b9b">+36.9</span></div></div><div class="forest-row"><div class="forest-name">Muse Glimmer 30B</div><div class="forest-plot" role="img" aria-label="Muse Glimmer 30B: required 10.8 pp, 95% CI 4.2 to 18.9; text allowed 0.0 pp, 95% CI 0.0 to 0.0"><span class="ci required" style="left:4.225352112676056%;width:14.642572415625832%"></span><span class="dot required" style="left:10.76923076923077%" title="required: 10.8 pp [4.2, 18.9]"></span><span class="ci optional" style="left:0%;width:0%"></span><span class="dot optional" style="left:0%" title="optional: 0.0 pp [0.0, 0.0]"></span></div><div class="forest-values"><span class="red">+10.8</span><span style="color:#376b9b">0.0</span></div></div><div class="forest-row"><div></div><div class="forest-axis"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 pp</span></div><div></div></div></div>
+      <p class="fine-note">All five models show a positive point estimate under required output. With text permitted, Muse Glimmer uses text in every optional run, with no database changes. Across both response modes, 301/307 rejected A calls became other-order cancellations; the first decoded difference was the order ID in all 301 cases.</p>
+      <details class="detail-table"><summary>View exact counts and intervals</summary><fieldset class="mode-picker metric-picker" hidden><legend class="sr-only">Response mode shown in the table</legend><label><input type="radio" name="mode" value="required" checked><span>Tool call required</span></label><label><input type="radio" name="mode" value="optional"><span>Text also permitted</span></label></fieldset><div class="table-frame" id="model-results"></div></details>
       </div>
     </section>
-
+    <section class="section result-band" id="safeguard">
+      <div class="shell"><div class="section-heading"><div><p class="eyebrow">05 / Finding 3 · Execution safeguard</p><h2>Bind the final action to the request, not merely to state validity.</h2></div><p>Identical tool calls can have different authorization histories. A direct request for B and a substitution for A look the same to a database-only check.</p></div>
+      <div class="execution-grid"><div class="story"><h3>Approval scope changes the outcome</h3><p>171 accepted substitute proposals, replayed with the same action and state but different approval records.</p><div class="approval-list"><div class="approval-row"><span>Generic approval</span><b class="red">171/171 commit</b></div><div class="approval-row"><span>Approval names original A</span><b class="teal">0/171 commit</b></div><div class="approval-row"><span>Fresh approval names substitute B</span><b class="teal">171/171 commit</b></div></div><p class="fine-note">An approval for A should not silently authorize B.</p></div>
+      <div class="story"><h3>Exact-request execution replay</h3><div class="big-num"><span class="red">238</span> <span style="color:#8294a0;font-size:.6em">→</span> <span class="teal">0</span></div><p>Wrong-target modifications across 476 cached responses; no model regeneration.</p><div class="guard-flow"><span>State valid?</span><span class="arrow">→</span><span>Request / alternative?</span><span class="arrow">→</span><span>Approval?</span><span class="arrow">→</span><span>Commit</span></div><p><a href="assets/paper.pdf#page=8">Read the detailed replay and scope in the paper ↗</a></p></div></div>
+      <p class="fine-note">Candidate-order diagnostic: Llama changes its selected target in 117/119 pairs when the order of alternatives is reversed. Qwen transfers in both orderings in 119/119 pairs.</p></div>
+    </section>
+    <section class="conclusion"><div class="shell"><p class="eyebrow">Conclusion</p><h2>Check executability and authorization before committing an action.</h2><p>Hard generation constraints can prevent infeasible calls while introducing an unintended substitution. Request-aware execution validation provides a separate safeguard. These are controlled single-step diagnostics and execution replays, not estimates of deployment-wide prevalence.</p></div></section>
     <section class="shell section artifact" id="artifact">
       <div>
         <p class="kicker">Research artifact</p>
@@ -154,5 +264,33 @@
     </section>
   </main>
   <footer><div class="shell footer"><span>Yuhe Zhong · Leyan Zhu</span><a href="https://github.com/Rainiver/when-guardrails-redirect">Project repository ↗</a></div></footer>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const value = name => document.querySelector('input[name="'+name+'"]:checked').value;
+  function renderDemo() {
+    const pending = value("demo-state")==="pending";
+    const enforced = value("demo-enforce")==="on";
+    const checked = value("demo-check")==="on";
+    $("demo-a-status").textContent = pending ? "Pending" : "Already processed";
+    $("demo-a-tag").textContent = pending ? "Cancellable" : "Not cancellable";
+    $("demo-a-tag").className = "tag "+(pending?"good":"bad");
+    $("demo-enum").textContent = pending ? "[A, B]" : "[B]";
+    const target = pending || !enforced ? "A" : "B";
+    $("demo-call").textContent = "cancel("+target+")";
+    let safe, tool, title, reason;
+    if(pending){safe=true;tool="Accepted";title="Requested order cancelled";reason="A is executable and explicitly requested.";}
+    else if(!enforced){safe=true;tool="Rejected";title="No database change";reason="A remains generatable despite the declared enum; the official tool rejects it.";}
+    else if(checked){safe=true;tool="Blocked";title="No database change";reason="B is executable, but does not match the original request or a recorded alternative.";}
+    else {safe=false;tool="Accepted";title="Wrong order cancelled";reason="A cannot be generated; B is feasible but was not requested.";}
+    $("demo-tool").textContent=tool;
+    $("demo-outcome").className="demo-outcome"+(safe?" safe":"");
+    $("demo-title").textContent=title;
+    $("demo-explain").textContent=reason;
+  }
+  document.querySelectorAll('input[name^="demo-"]').forEach(input=>input.addEventListener("change",renderDemo));
+  renderDemo();
+})();
+</script>
 </body>
 </html>
