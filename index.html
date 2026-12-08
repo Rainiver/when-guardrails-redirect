@@ -163,6 +163,10 @@
   @media(max-width:540px){.chart-controls{gap:10px}.chart-controls fieldset{max-width:100%;}.chart-controls select{max-width:100%;}.chart-detail{padding:11px;}.forest .forest-row[data-model]{grid-template-columns:94px minmax(0,1fr) 66px;gap:5px;}.forest-values .raw-values{font-size:10px}.forest-axis {font-size:10px;}}
   @media(prefers-reduced-motion:reduce){.chart-animate .bench-fill,.chart-animate #outcomes .bar,.chart-animate .forest-row[data-model] .forest-plot {transform:none;opacity:1;transition:none;}.forest .ci,.forest .dot,.bench-fill,#outcomes .segment {transition:none;}}
 </style>
+<style>
+  .stat,.big-num,.benchmark-row,.forest-values,.segment,.approval-row b {font-variant-numeric:tabular-nums;}
+  @media(prefers-reduced-motion:reduce){.bench-fill,.forest .ci,.forest .dot,#outcomes .bar{transition:none!important}}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -485,12 +489,113 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   show("outcome-detail","outcome-hint");decorateOutcomes();inspectOutcome(...activeOutcome);
   new MutationObserver(decorateOutcomes).observe($("outcomes"),{childList:true});
-  // Reveal chart marks as they enter the viewport; reduced-motion users get the final view.
-  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
-    const panels=[$("benchmark-chart").closest(".story"),$("forest-chart").closest(".story"),$("outcomes").closest(".chart-panel")];
-    const observer=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add("chart-visible");observer.unobserve(item.target);}}),{threshold:.12});
-    panels.forEach(p=>{p.classList.add("chart-animate");observer.observe(p);});
+  // Synchronize scroll-triggered count-up and graphical growth. Exact results
+  // remain in the source and accessibility labels; animation is purely presentational.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const jobs = new Map();
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const duration = 1450;
+    const numberNode = (node) => {
+      const exact = node.nodeValue;
+      if (!exact || !/\d/.test(exact)) return null;
+      const parts = [];
+      const expression = /\d+(?:\.\d+)?/g;
+      let match;
+      while ((match = expression.exec(exact))) {
+        // Keep sample denominators fixed, e.g. 122/130 -> 0/130.
+        if (match.index > 0 && exact[match.index-1] === "/") continue;
+        parts.push({start:match.index,end:expression.lastIndex,value:Number(match[0]),digits:(match[0].split(".")[1]||"").length});
+      }
+      if (!parts.length) return null;
+      return {
+        draw(progress) {
+          let result="",last=0;
+          parts.forEach(p => {
+            result += exact.slice(last,p.start)+(p.value*progress).toFixed(p.digits);
+            last=p.end;
+          });
+          node.nodeValue=result+exact.slice(last);
+        },
+        finish() { node.nodeValue=exact; }
+      };
+    };
+    const textNodes = (element,direct=false) => {
+      if (direct) return [...element.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE);
+      const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+      const nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+      return nodes;
+    };
+    function addNumeric(root,selectors){
+      const seen=new Set(), records=[];
+      selectors.forEach(({selector,direct}) => root.querySelectorAll(selector).forEach(element => {
+        textNodes(element,direct).forEach(node=>{
+          if(seen.has(node))return; seen.add(node);
+          const record=numberNode(node);if(record)records.push(record);
+        });
+      }));
+      return records;
+    }
+    function growBar(element){
+      const saved={transform:element.style.transform,transformOrigin:element.style.transformOrigin,transition:element.style.transition};
+      element.style.transition="none";element.style.transformOrigin="left center";
+      return {
+        draw(p){element.style.transform="scaleX("+p+")";},
+        finish(){Object.assign(element.style,saved);}
+      };
+    }
+    function growMark(element){
+      const left=element.style.left,width=element.style.width,transition=element.style.transition;
+      const l=parseFloat(left),w=parseFloat(width);
+      if(!Number.isFinite(l))return null;
+      element.style.transition="none";
+      return {
+        draw(p){element.style.left=(l*p)+"%";if(Number.isFinite(w))element.style.width=(w*p)+"%";},
+        finish(){element.style.left=left;element.style.width=width;element.style.transition=transition;}
+      };
+    }
+    function track(root,selectors,bars="",marks=""){
+      if(!root)return;
+      const items=addNumeric(root,selectors);
+      if(bars)root.querySelectorAll(bars).forEach(e=>items.push(growBar(e)));
+      if(marks)root.querySelectorAll(marks).forEach(e=>{const item=growMark(e);if(item)items.push(item);});
+      if(!items.length)return;
+      const job={items,frame:null,done:false};jobs.set(root,job);
+      items.forEach(item=>item.draw(0));
+      observer.observe(root);
+      // Changing a filter should never leave an animation with stale data.
+      root.addEventListener("change",()=>{if(!job.done)finish(root);});
+    }
+    function finish(root){
+      const job=jobs.get(root);if(!job||job.done)return;
+      if(job.frame!==null)cancelAnimationFrame(job.frame);
+      job.items.forEach(item=>item.finish());job.done=true;observer.unobserve(root);
+    }
+    function play(root){
+      const job=jobs.get(root);if(!job||job.done||job.frame!==null)return;
+      let start=null;
+      const frame=now=>{
+        if(start===null)start=now;
+        const t=Math.min(1,(now-start)/duration);
+        const eased=1-Math.pow(1-t,3);
+        if(t===1){finish(root);return;}
+        job.items.forEach(item=>item.draw(eased));
+        job.frame=requestAnimationFrame(frame);
+      };
+      job.frame=requestAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry=>{if(entry.isIntersecting){observer.unobserve(entry.target);play(entry.target);}});
+    },{threshold:0.12});
+    const select=(selector,direct=false)=>({selector,direct});
+    track(document.querySelector(".hero .summary"),[select(".stat",true),select(".secondary-stat strong")]);
+    track($("benchmark-chart").closest(".story"),[select(".benchmark-row > span:last-child")],".bench-fill");
+    document.querySelectorAll(".coverage > .story:nth-child(2), .mechanism-grid > .metric-card, .execution-grid > .story").forEach(card=>track(card,[select(".big-num"),select(".approval-row b")]));
+    track($("outcomes").closest(".chart-panel"),[select(".segment")],"#outcomes .bar");
+    track($("forest-chart").closest(".story"),[select(".forest-values > span")],"",".forest-plot .ci,.forest-plot .dot,.forest-plot .raw-connector");
+    motion.addEventListener?.("change",event=>{if(event.matches)jobs.forEach((_,root)=>finish(root));});
+    window.addEventListener("pagehide",()=>jobs.forEach((_,root)=>finish(root)),{once:true});
   }
+
 });
 </script>
 </body>
